@@ -1,21 +1,25 @@
-# Project 03: Sysmon Endpoint Monitoring - Report
+[← Project 03](../README.md) · [Evidence register](evidence-register.md) · [Config](../config/) · [Commands](../commands/) · [Portfolio](../../README.md)
+
+# Sysmon Endpoint Monitoring — Full Report
+
+**Contents:** [Objective](#1-objective) · [Environment](#2-environment) · [Before](#3-before-state) · [Config changes](#4-config-changes) · [Apply & verify](#5-apply-and-verify) · [Tests](#6-test-events) · [Process tree](#7-process-tree-from-guids) · [Field guide](#8-field-guide-my-event-1-for-cmdexe) · [Noise after](#9-noise-after) · [Detections](#10-detection-ideas) · [Limitations](#11-limitations) · [Lessons](#12-lessons) · [Findings](#14-findings-by-evidence-level)
 
 ## 1. Objective
 Turn Sysmon from a "log everything" sensor (528,834 events in 24 h) into a curated one, then prove it still sees process, network, file and DNS activity. I measured the noise before and after, and ran four test commands to look for blind spots.
 
 ## 2. Environment
 - Lenovo IdeaPad 320 laptop (physical endpoint), Windows 10 Home 22H2, Sysmon v15.22 (schema 4.91), Splunk Universal Forwarder, Splunk Cloud
-- Base config: SwiftOnSecurity `sysmonconfig-export.xml` (version 74, July 2021, schema 4.50), saved as `sysmon-p03.xml`
+- Base config: SwiftOnSecurity `sysmonconfig-export.xml` (version 74, July 2021, schema 4.50), saved as [`sysmon-p03.xml`](../config/sysmon-p03.xml)
 
 **Scope and authorisation:** my own laptop and my own Sysmon configuration only. All test commands were harmless (a `whoami`, a TCP connection to example.com, a DNS lookup, a one-line `.ps1` in my Downloads folder). The rollback file restores the previous configuration exactly.
 - Tests ran in a normal (non-admin) PowerShell. Reading the Sysmon log needed admin.
 
 ## 3. Before state
-- Running config hash: `C20B9B98...` (file `sysmon-lab.xml`).
+- Running config hash: `C20B9B98...` (file `sysmon-lab.xml`, kept in this repo as [`sysmon-before.xml`](../config/sysmon-before.xml)).
 - The rollback file `sysmon-lab-BEFORE.xml` has an identical SHA256, so rollback restores the exact "before" state.
 - Noise in the last 24 h: 528,834 events (about 22,035 per hour) across 17 event IDs. Events 12, 10, 13 and 7 made up 89% of the total.
 - The Splunk forwarder produced about 63,500 events (roughly 12%). Sysmon64.exe, lsass.exe and svchost.exe were bigger sources.
-- Evidence: `noise-before.png`, `forwarder-processes.png`, `config-before.png`
+- Evidence: [E02](../screenshots/E02_2026-11-22_noise-before-24h.png), [E03](../screenshots/E03_2026-11-22_forwarder-processes.png), [E01](../screenshots/E01_2026-11-22_config-before.png)
 
 ## 4. Config changes
 Exclusions use `condition="is"` with the full path. A rule like `end with splunkd.exe` would also hide an attacker's copy in `C:\Users\Public\`. The forwarder runs from an admin-only folder.
@@ -35,7 +39,7 @@ Other decisions:
 - Applied with `sysmon64 -c C:\LabEvidence\sysmon-p03.xml`. Sysmon reported the file validated and the configuration updated.
 - New hash: `196066F4...`. Change time: 16:21:36 UTC (Sysmon Event 16).
 - The repo copies of both XML files match the hashes of the configs that ran.
-- Evidence: `config-after.png`, `forwarder-rules.png`, `repo-config-hashes.png`
+- Evidence: [E05](../screenshots/E05_2026-11-22_config-after.png), [E04](../screenshots/E04_2026-11-22_forwarder-exclusion-rules.png), [E06](../screenshots/E06_2026-11-22_repo-config-hashes.png)
 
 ## 6. Test events
 All four event types were logged under the curated config.
@@ -51,7 +55,7 @@ My predictions for tests 3 and 4 were wrong. I read "an exclude rule matches" as
 
 Event 11 was not logged when `Set-Content` overwrote the existing file at 17:08. It was logged again after I deleted and recreated the file. Microsoft's Sysmon documentation says FileCreate logs files that are created **or overwritten**, so my single observation conflicts with the vendor's description. My test-events screenshot also shows four more Event 11s for the same file (17:19:28, 17:22:00, 17:26:42, 17:53:40). **Unknown** until a control test settles it.
 
-Evidence: `test-events.png`
+Evidence: [E07](../screenshots/E07_2026-11-22_test-events.png)
 
 ## 7. Process tree (from GUIDs)
 
@@ -61,7 +65,7 @@ Evidence: `test-events.png`
 
 All three ran at Medium integrity. GUIDs are better than process IDs because Windows reuses PIDs and never reuses GUIDs. The same powershell.exe GUID also appears in my Event 3 and Event 22 records.
 
-Evidence: `process-tree.png`
+Evidence: [E08](../screenshots/E08_2026-11-22_process-tree.png)
 
 ## 8. Field guide (my Event 1 for cmd.exe)
 - **Image:** the executable that ran and where it lives. cmd.exe in `C:\Windows\System32\` is normal, the same name in `C:\Users\Public\` is not.
@@ -71,7 +75,7 @@ Evidence: `process-tree.png`
 - **ProcessGuid:** a unique ID for this process instance, so I can follow it even if a process ID is reused.
 - **User:** the account whose security context ran it. Together with IntegrityLevel (Medium, a normal user) it shows the privilege level.
 
-Evidence: `field-guide.png`
+Evidence: [E09](../screenshots/E09_2026-11-22_field-guide.png)
 
 ## 9. Noise after
 | | Events | Per hour |
@@ -83,7 +87,7 @@ After the change, five event IDs remain: Event 1 = 198, Event 3 = 16, Event 22 =
 
 Most of the drop comes from the baseline's include rules, not from my six forwarder exclusions. Events 12, 10 and 7 are now mostly off.
 
-Evidence: `noise-before.png`, `noise-after.png`
+Evidence: [E02](../screenshots/E02_2026-11-22_noise-before-24h.png), [E10](../screenshots/E10_2026-11-22_noise-after-1h.png)
 
 ## 10. Detection ideas
 | Idea | ATT&CK | Event | False positive | How to tell it apart |
@@ -125,7 +129,7 @@ The curated config cut Sysmon volume by about 99% per hour and still logged proc
 | Forwarder network connections are no longer logged | Hypothesis |
 | Event 11 does not log overwrites | Unknown (conflicts with Microsoft's documentation) |
 
-## 15. Interview summary
+## 15. In my own words
 > My Sysmon sensor was logging everything, about half a million events a day, and most of it was registry, process-access and DLL-load noise, including the Splunk forwarder watching itself. I replaced it with the SwiftOnSecurity baseline plus six exclusions for the forwarder, written as exact paths, because an exclusion by file name alone is a hiding place for anyone who names their malware splunkd.exe. Volume dropped about 99%, and I tested that process creation, network, file and DNS events still came through, then rebuilt a powershell to cmd to whoami chain from process GUIDs. I'm honest about the trade-off: most of the drop came from the baseline, not my rules, and I turned off process access entirely, which means LSASS credential theft is now a blind spot. My next change would be a targeted rule for LSASS instead of logging every process access again.
 
 ## 16. References
