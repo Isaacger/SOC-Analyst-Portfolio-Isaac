@@ -1,10 +1,15 @@
-﻿// Search 03: new user created (event 4720)
-// Objective: find account creation, who created it and the new account SID.
-// Logic: 4720 events; Nombre_de_cuenta is multi-valued (first = creator, last = new account); rex extracts the new SID from Message.
-// Key commands: eval + mvindex, rex, table.
-// False positives: helpdesk creating accounts, installers creating service accounts, onboarding scripts.
-// Improvement: alert when the creator is not an approved admin or the creation happens outside working hours.
-// Limit: the rex pattern matches Spanish text only.
+```
+Search 03 - New local account created (4720)
+Question  : which account was created, by whom, and what is its SID?
+Logic     : Nombre_de_cuenta is multi-valued - first value = creator, last value = new account;
+            rex extracts the new account SID from the Spanish message text.
+Commands  : eval + mvindex, rex, table
+MITRE     : T1136.001 Create Account: Local Account
+False pos.: helpdesk or onboarding scripts; installers creating service accounts
+Evidence  : E04 - labuser created 2026-11-20 15:05:15 (E04 predates the created_by column)
+Limit     : the rex pattern matches Spanish Windows message text only
+Next step : alert when the creator is not an approved admin, or outside working hours
+```
 index=main sourcetype="WinEventLog:Security" EventCode=4720
 | eval created_account=mvindex(Nombre_de_cuenta,-1)
 | eval created_by=mvindex(Nombre_de_cuenta,0)

@@ -1,10 +1,14 @@
-﻿// Search 06: DNS queries by process (Sysmon Event 22)
-// Objective: see which processes resolve names, how many distinct names, and the result codes.
-// Logic: Event 22; file name from Image with rex; stats count, dc(QueryName), values(QueryStatus) by process.
-// Key commands: rex, stats count/dc/values BY, sort, head.
-// False positives: Sysmon certificate checks, Office/OneDrive/Defender updates, browsers.
-// Improvement: alert on a rare process with many unique failing names or very long random-looking names.
-// Limit: status code meanings other than 0 are unverified; 7-day window mixes old and new Sysmon config.
+```
+Search 06 - DNS queries by process (Sysmon Event 22)
+Question  : which processes resolve names, how many distinct names, and with which result codes?
+Logic     : file name from Image with rex; count and distinct names per process.
+Commands  : rex, stats count/dc/values BY, sort, head
+False pos.: certificate checks, Office/OneDrive/Defender updates, browsers
+Evidence  : E07 shows a targeted check instead - the Project 03 test domain p03-dns-test.example.com
+            was resolved twice by powershell.exe with QueryStatus 9501 (no DNS records found)
+Limit     : 7-day window spans the Sysmon config change; this full summary was not captured
+Next step : alert on a rare process resolving many unique failing or random-looking names
+```
 index=main sourcetype="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=22
 | rex field=Image "(?<proc>[^\\\\]+)$"
 | stats count, dc(QueryName) AS unique_names, values(QueryStatus) AS status BY proc

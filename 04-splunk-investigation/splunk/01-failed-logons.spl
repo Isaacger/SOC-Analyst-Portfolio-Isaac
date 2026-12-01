@@ -1,9 +1,14 @@
-﻿// Search 01: failed logons by account
-// Objective: which accounts fail to log on, how often, from where and by which logon type.
-// Logic: 4625 events, failed account taken as the LAST value of the multi-value field Nombre_de_cuenta, then summarised with stats.
-// Key commands: eval + mvindex, stats count/min/max/values BY, strftime, sort.
-// False positives: mistyped passwords; services or scheduled tasks with an expired password; saved credentials retrying after a password change.
-// Improvement: bin _time span=10m and where failures>=3 (this became the alert, see alert-failed-logons.spl).
+```
+Search 01 - Failed logons by account (Windows Security 4625)
+Question  : which accounts fail to log on, how often, from where, and with which logon type?
+Logic     : the failed account is the LAST value of the multi-value field Nombre_de_cuenta
+            (the first value is the subject, often "-"); then stats per account.
+Commands  : eval + mvindex, stats count/min/max/values BY, strftime, sort
+False pos.: mistyped passwords; services or tasks with an expired password;
+            saved credentials retrying after a password change
+Evidence  : E02 - labfakeuser 5 failures (0xC0000064, no such user), labuser 3 (0xC000006A, wrong password)
+Next step : bin _time and threshold - this became the alert (alert-failed-logons.spl)
+```
 index=main sourcetype="WinEventLog:Security" EventCode=4625
 | eval failed_account=mvindex(Nombre_de_cuenta,-1)
 | eval logon_type='Tipo de inicio de sesión'

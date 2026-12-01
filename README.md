@@ -11,7 +11,7 @@ Every project includes the commands I ran, the evidence I collected, what the ev
 | 01 | [Windows Endpoint Telemetry and SIEM Integration](01-windows-endpoint-telemetry/) | Sysmon, Windows audit policy, Splunk Universal Forwarder, end-to-end log validation | ✅ Complete |
 | 02 | [Windows Security Event Investigation](02-windows-security-investigation/) | Account lifecycle and logon investigation, failed-logon triage, UTC timeline in PowerShell and Splunk | ✅ Complete |
 | 03 | [Sysmon Endpoint Monitoring](03-sysmon-endpoint-monitoring/) | Process and network telemetry, config tuning | ✅ Complete |
-| 04 | [Splunk Windows Log Investigation](04-splunk-investigation/) | SPL, field validation, alerts, dashboards | ✅ Complete |
+| 04 | [Windows Security Investigation with Splunk](04-splunk-investigation/) | SPL hunting across Security and Sysmon events, a validated failed-logon alert, dashboard | ✅ Complete |
 | 05 | [Sentinel Azure SOC Investigation](05-sentinel-azure-soc-investigation/) | KQL hunting, analytics rules, incident triage, detection tuning | ✅ Complete |
 | 06 | [Network Reconnaissance and Defensive Visibility](06-network-reconnaissance/) | Nmap discovery and service enumeration in an isolated lab, plus the scan footprint in Sysmon and auth.log | ✅ Complete |
 | 07 | Wireshark Traffic Investigation | DNS, TCP, HTTP analysis | 🚧 Coming soon |

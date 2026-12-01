@@ -80,7 +80,7 @@ Rule v1 had no entity mapping, so its incident showed only an IP and an analyst 
 
 <img src="evidence/04-detection/44-rule-v2.1-case6-entities.png" alt="Case 6 with Host, User and IP entities" width="420">
 
-<sub>Case 6 (rule v2.1): Host, User and IP entities — [#44](evidence/04-detection/44-rule-v2.1-case6-entities.png)</sub>
+*Case 6 (rule v2.1): Host, User and IP entities — [#44](evidence/04-detection/44-rule-v2.1-case6-entities.png)*
 
 **3. One attack, many incidents, and a fix that didn't work the first time.**
 The rule runs every 5 minutes but looks back 15, so a burst is never missed. The downside is that the same burst is seen by several runs.
@@ -95,7 +95,7 @@ For v2, I mapped each incident to its alert window with KQL. That showed three o
 
 ![Three incidents, three overlapping alert windows, identical entities](assets/readme-alert-windows.png)
 
-<sub>Rule v2: three incidents, three overlapping 15-minute alert windows, identical entities — [full screenshot #36](evidence/04-detection/36-rule-v2-alert-windows.png) · query [`09`](kql/09-alerts-vs-incidents.kql)</sub>
+*Rule v2: three incidents, three overlapping 15-minute alert windows, identical entities — [full screenshot #36](evidence/04-detection/36-rule-v2-alert-windows.png) · query [`09`](kql/09-alerts-vs-incidents.kql)*
 
 **4. Visibility gaps hide in what you *don't* collect.**
 Deleting the test account logged event 4726 on the VM, but the DCR doesn't collect 4726, so Sentinel never saw it. An attacker removing a backdoor account would be invisible. In production I'd add 4726 and 4733 to the DCR.
