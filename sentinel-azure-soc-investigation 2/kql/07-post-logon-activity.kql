@@ -1,0 +1,13 @@
+// 07 - Activity after a successful logon (triage)
+// Objective : after the 20:39:15 unlock that followed the failed-logon burst, check for user
+//             processes, new accounts or group changes.
+// Operators : where, between, !endswith, project, order
+// Evidence  : 24 - no rows: no user-started processes, no 4720, no 4732.
+
+SecurityEvent
+| where TimeGenerated between (datetime(2026-11-24 20:39:00) .. datetime(2026-11-24 21:30:00))
+| where Computer contains "vm-soc-lab01"
+| where EventID in (4688, 4720, 4732)
+| where SubjectUserName !endswith "$"
+| project TimeGenerated, EventID, Activity, SubjectUserName, NewProcessName, CommandLine, TargetAccount, MemberName
+| order by TimeGenerated asc

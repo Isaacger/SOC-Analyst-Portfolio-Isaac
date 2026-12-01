@@ -1,0 +1,15 @@
+// 11 - Incident lifecycle and classification audit
+// Objective : show every incident from the rule with status, closure time and classification -
+//             one auditable view instead of screenshots of the case queue.
+// Operators : where, summarize arg_max, project, order
+// Evidence  : 46 - all 6 incidents Closed. 3-6: BenignPositive / SuspiciousButExpected.
+//             1-2 (closed 24 Nov): Undetermined - classification was not set at closure and the
+//             portal did not allow changing it afterwards (process lesson).
+// Note      : Owner is deliberately not projected (it contains the analyst's email).
+
+SecurityIncident
+| where TimeGenerated > ago(14d)
+| where Title == "Multiple Failed Windows Logons"
+| summarize arg_max(TimeGenerated, *) by IncidentNumber
+| project IncidentNumber, CreatedTime, ClosedTime, Status, Severity, Classification, ClassificationReason, ClassificationComment
+| order by IncidentNumber asc

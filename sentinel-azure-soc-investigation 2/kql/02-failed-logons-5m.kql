@@ -1,0 +1,15 @@
+// 02 - Failed logons in 5-minute bins
+// Objective : show when and against which account failed logons (4625) cluster. A burst inside one
+//             bin points to password guessing (MITRE T1110.001).
+// Operators : where, summarize, bin, count, dcount, order
+// False pos.: a user mistyping once or twice; a service with an expired password retrying on a
+//             schedule (steady low counts in every bin, not a burst).
+// Evidence  : 15 - socadmin: 1 failure in the 16:50 bin, 7 in the 20:35 bin, 1 source IP each.
+
+SecurityEvent
+| where TimeGenerated > ago(2d)
+| where Computer contains "vm-soc-lab01"
+| where EventID == 4625
+| summarize FailedLogons = count(), SourceIPs = dcount(IpAddress)
+    by bin(TimeGenerated, 5m), TargetUserName, Computer
+| order by TimeGenerated asc

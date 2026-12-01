@@ -1,0 +1,35 @@
+// 01 - Ingestion health and volume
+// Objective : prove that Heartbeat and SecurityEvent data arrive from vm-soc-lab01, and measure
+//             billable ingestion (GB/day) against the 1 GB daily cap.
+// Operators : where, summarize, bin, count, max, sum, render
+// False pos.: n/a (health query). Gaps right after connecting are normal: first data takes 5-15 min.
+// Evidence  : A -> 09 (empty, before fix) and 10 (after fix) | B -> 11 | C -> 12 | D -> 13
+// Run each section separately.
+
+// A) Agent heartbeat (proves AMA is running and authenticated)
+Heartbeat
+| where TimeGenerated > ago(3h)
+| where Computer contains "vm-soc-lab01"
+| summarize LastHeartbeat = max(TimeGenerated) by Computer
+
+// B) SecurityEvent totals by Event ID (result: 4688 = 75, 4624 = 18, 4625 = 1 in a 2 h window)
+// SecurityEvent
+// | where TimeGenerated > ago(2h)
+// | where Computer contains "vm-soc-lab01"
+// | summarize EventCount = count() by EventID
+// | order by EventCount desc
+
+// C) SecurityEvent volume over time
+// SecurityEvent
+// | where TimeGenerated > ago(2d)
+// | where Computer contains "vm-soc-lab01"
+// | summarize Events = count() by bin(TimeGenerated, 1h), EventID = tostring(EventID)
+// | render timechart
+
+// D) Billable ingestion per day. Usage.Quantity is in MB.
+//    Result: SecurityEvent 0.0002 GB on 24 Nov 2026, far below the 1 GB cap.
+// Usage
+// | where TimeGenerated > ago(7d)
+// | where IsBillable == true
+// | summarize GB = round(sum(Quantity) / 1000, 4) by bin(TimeGenerated, 1d), DataType
+// | order by TimeGenerated asc

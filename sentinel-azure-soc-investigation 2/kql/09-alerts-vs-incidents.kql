@@ -1,0 +1,22 @@
+// 09 - Map incidents to their alerts and alert windows (triage)
+// Objective : explain why one failed-logon burst produced two incidents.
+// Operators : summarize arg_max, mv-expand, join (leftouter), project
+// Evidence  : 23 - rule v1: incident 1 window 20:29:44-20:39:44, incident 2 window 20:34:44-20:44:44 UTC;
+//             both contain the 20:37-20:38 failures, so the overlap created a duplicate.
+//             36 - rule v2: incidents 3/4/5, three 15-min windows 5 min apart, identical entities.
+//             42 - rule v2.1: incident 6 only, one window (12:17-12:32 UTC). Duplicates fixed.
+// Tip       : change ago(2d) to ago(14d) to see older incidents.
+
+SecurityIncident
+| where TimeGenerated > ago(2d)
+| where Title == "Multiple Failed Windows Logons"
+| summarize arg_max(TimeGenerated, *) by IncidentNumber
+| mv-expand AlertId = AlertIds to typeof(string)
+| join kind=leftouter (
+    SecurityAlert
+    | where TimeGenerated > ago(2d)
+    | summarize arg_max(TimeGenerated, *) by SystemAlertId
+    | project AlertId = SystemAlertId, AlertStart = StartTime, AlertEnd = EndTime, Entities
+  ) on AlertId
+| project IncidentNumber, Status, Severity, CreatedTime, AlertId, AlertStart, AlertEnd
+| order by IncidentNumber asc

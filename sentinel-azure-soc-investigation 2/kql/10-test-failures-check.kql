@@ -1,0 +1,13 @@
+// 10 - Validate a detection test: did the generated failures reach Sentinel?
+// Objective : confirm the controlled test events (commands/run-command-tests.sh) were ingested
+//             before judging whether the analytics rule fired.
+// Operators : where, project, order
+// Evidence  : 34 - 6 x 4625 for labfakeuser, 11:52:58-11:53:08 UTC, LogonType 3, IpAddress ::1,
+//             Status 0xC000006D, SubStatus 0xC0000064 (user does not exist).
+
+SecurityEvent
+| where TimeGenerated > ago(1h)
+| where Computer == "vm-soc-lab01"
+| where EventID == 4625 and TargetUserName == "labfakeuser"
+| project TimeGenerated, EventID, TargetUserName, TargetDomainName, LogonType, IpAddress, Status, SubStatus
+| order by TimeGenerated asc

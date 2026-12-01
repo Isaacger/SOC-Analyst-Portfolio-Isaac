@@ -1,0 +1,14 @@
+// 06 - Logon timeline (4624 / 4625) for a time window
+// Objective : reconstruct the exact sequence of successes and failures around an event of interest.
+// Operators : where, between, project, order
+// False pos.: n/a (timeline view).
+// Evidence  : 14 - window 16:40-17:05 UTC: one 4625 for socadmin at 16:51:02 (type 7, SubStatus
+//             0xC000006A wrong password), then a 4624 unlock at 16:51:22. 20 - same query with
+//             ago(30m) around the 20:37 burst: 7 x 4625 then a successful unlock at 20:39:15.
+
+SecurityEvent
+| where TimeGenerated between (datetime(2026-11-24 16:40:00) .. datetime(2026-11-24 17:05:00))
+| where Computer contains "vm-soc-lab01"
+| where EventID in (4624, 4625)
+| project TimeGenerated, EventID, TargetUserName, IpAddress, LogonType, Status, SubStatus, WorkstationName
+| order by TimeGenerated asc

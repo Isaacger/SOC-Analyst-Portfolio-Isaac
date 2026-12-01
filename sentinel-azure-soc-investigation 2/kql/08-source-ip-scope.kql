@@ -1,0 +1,14 @@
+// 08 - Source IP scope (triage)
+// Objective : is the source IP of the failures seen anywhere else (other accounts, other hosts)?
+// Operators : where, isnotempty, summarize, countif, make_set, min, max
+// Evidence  : 25 - one IP (the lab owner's admin IP, redacted), one account, one host:
+//             17 events, 8 failures, 9 successes.
+
+SecurityEvent
+| where TimeGenerated > ago(24h)
+| where EventID in (4624, 4625)
+| where isnotempty(IpAddress) and IpAddress != "-"
+| summarize Events = count(), Failures = countif(EventID == 4625), Successes = countif(EventID == 4624),
+            Accounts = make_set(TargetUserName), Computers = make_set(Computer),
+            FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated)
+    by IpAddress

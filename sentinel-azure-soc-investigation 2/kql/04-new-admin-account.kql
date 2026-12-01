@@ -1,0 +1,33 @@
+// 04 - New local account created, then added to Administrators (persistence)
+// Objective : detect a local account being created (4720) and added to the local Administrators
+//             group (4732, group SID S-1-5-32-544) within one hour.
+// MITRE     : T1136.001 Create Account: Local Account; T1098 Account Manipulation
+// Operators : let, where, project, join (kind=inner), between, datetime_diff
+// False pos.: an admin legitimately creating a new admin account. Confirm against a change ticket.
+// Status    : VALIDATED 1 Dec 2026 (screenshot 30). Test account labadmin created via Azure Run Command
+//             at 11:10:04.986 UTC and added to Administrators 0.06 s later -> 1 row.
+//             CreatedBy/AddedBy show vm-soc-lab01$ because Run Command executes as SYSTEM.
+// Note      : SIDs are normalised (the agent can wrap them as %{...}) and the group is matched by SID
+//             or name, so the join works regardless of formatting.
+
+let Created = SecurityEvent
+    | where TimeGenerated > ago(24h)
+    | where EventID == 4720
+    | extend AccountSid = replace_regex(tostring(TargetSid), @"[%{}]", "")
+    | project CreatedTime = TimeGenerated, Computer, NewAccount = TargetUserName,
+              AccountSid, CreatedBy = SubjectUserName;
+let AddedToAdmins = SecurityEvent
+    | where TimeGenerated > ago(24h)
+    | where EventID == 4732
+    | where TargetSid == "S-1-5-32-544" or TargetUserName == "Administrators"
+    | extend AccountSid = replace_regex(tostring(MemberSid), @"[%{}]", "")
+    | project AddedTime = TimeGenerated, Computer, AccountSid, Group = TargetUserName, AddedBy = SubjectUserName;
+Created
+| join kind=inner AddedToAdmins on Computer, AccountSid
+| where AddedTime between (CreatedTime .. CreatedTime + 1h)
+| extend SecondsToAdmin = datetime_diff('millisecond', AddedTime, CreatedTime) / 1000.0
+| project CreatedTime, AddedTime, SecondsToAdmin, Computer, NewAccount, Group, CreatedBy, AddedBy
+
+// Finding: deleting the test account logged 4726 on the VM, but 4726 never reached Sentinel because
+// the DCR only collects 4624, 4625, 4688, 4720 and 4732. An attacker removing a backdoor account would
+// be invisible -> add 4726 (and 4733, removed from group) to the DCR XPath in a production setup.

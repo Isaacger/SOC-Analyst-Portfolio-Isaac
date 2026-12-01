@@ -1,0 +1,21 @@
+// Analytics rule v1 - "Multiple Failed Windows Logons"  (DEPLOYED AND TESTED, 24 Nov 2026)
+// This is the exact query that ran in Sentinel (screenshot 19).
+//
+// Settings      : Severity Medium | every 5 min | lookback 10 min | alert if results > 0
+// MITRE ATT&CK  : Credential Access (TA0006) - T1110 Brute Force, T1110.001 Password Guessing
+// Entity mapping: NOT configured        Alert grouping: DISABLED
+// Threshold     : >= 5 failures (temporarily lowered to 1 during the test, restored to 5 - screenshot 26)
+//
+// Result        : a burst of 7 failures at 20:37-20:38 UTC produced TWO incidents for one burst
+//                 (overlapping 10-min windows) and no Account entity (screenshots 20-23).
+// Superseded by : analytics-rule-v2-deployed.kql (v2.1)
+
+SecurityEvent
+| where TimeGenerated > ago(10m)
+| where Computer contains "vm-soc-lab01"
+| where EventID == 4625
+| summarize FailedAttempts = count(), FirstFailure = min(TimeGenerated), LastFailure = max(TimeGenerated),
+            SourceAddresses = make_set(IpAddress)
+    by TargetUserName, IpAddress
+| where FailedAttempts >= 5
+| project TargetUserName, IpAddress, FailedAttempts, FirstFailure, LastFailure, SourceAddresses

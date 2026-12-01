@@ -1,0 +1,17 @@
+// 05 - Process creation summary
+// Objective : list new processes (4688) with parent and command line, grouped by who started them,
+//             to spot unusual binaries, script interpreters or suspicious command lines.
+// Operators : where, extend, iff, split, summarize, make_set, order
+// False pos.: most 4688 events are Windows and Azure agent activity (svchost, WmiPrvSE, taskhostw,
+//             Guest Agent) started by the computer account (name ending in $).
+// Evidence  : 17 - every 4688 in 2 days was started by the computer account; top WmiPrvSE 125,
+//             svchost 76; LogonUI.exe appears before each unlock. No user or suspicious processes.
+
+SecurityEvent
+| where TimeGenerated > ago(2d)
+| where Computer contains "vm-soc-lab01"
+| where EventID == 4688
+| extend StartedBy = iff(SubjectUserName endswith "$", "SYSTEM (computer account)", SubjectUserName)
+| extend Process = tostring(split(NewProcessName, "\\")[-1]), Parent = tostring(split(ParentProcessName, "\\")[-1])
+| summarize Count = count(), CommandLines = make_set(CommandLine, 3) by StartedBy, Parent, Process
+| order by Count desc

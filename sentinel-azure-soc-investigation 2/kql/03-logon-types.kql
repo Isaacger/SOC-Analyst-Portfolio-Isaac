@@ -1,0 +1,20 @@
+// 03 - Logon type breakdown
+// Objective : split successful (4624) and failed (4625) logons by logon type to see HOW the
+//             machine is accessed: interactive, network, service, unlock, RDP.
+// Operators : where, extend, case, summarize, countif, make_set, order
+// False pos.: type 5 (service) and type 3 (network) are mostly normal Windows activity.
+//             Unexpected type 10 (RDP) or type 3 failures from unknown IPs deserve a look.
+// Evidence  : 16 - type 3: 4 success; type 5: 75 success (SYSTEM); type 7: 7 success, 8 failed (socadmin).
+
+SecurityEvent
+| where TimeGenerated > ago(2d)
+| where Computer contains "vm-soc-lab01"
+| where EventID in (4624, 4625)
+| extend LogonTypeName = case(LogonType == 2, "Interactive", LogonType == 3, "Network",
+                              LogonType == 4, "Batch", LogonType == 5, "Service",
+                              LogonType == 7, "Unlock", LogonType == 10, "RemoteInteractive (RDP)",
+                              LogonType == 11, "Cached", "Other")
+| summarize Success = countif(EventID == 4624), Failed = countif(EventID == 4625),
+            Accounts = make_set(TargetUserName, 10)
+    by LogonType, LogonTypeName
+| order by LogonType asc

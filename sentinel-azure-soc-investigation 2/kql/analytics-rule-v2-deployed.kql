@@ -1,0 +1,46 @@
+// Analytics rule v2.1 - "Multiple Failed Windows Logons"  (DEPLOYED AND VALIDATED, 1 Dec 2026)
+// Fixes the two problems found in v1 (see analytics-rule-v1-deployed.kql).
+//
+// Rule wizard settings (screenshots 37-39):
+//   Severity       : Medium
+//   MITRE ATT&CK   : Credential Access (TA0006) - T1110 Brute Force, T1110.001 Password Guessing
+//   Run every      : 5 minutes
+//   Lookback       : 15 minutes  (overlap so a burst can never fall between two runs)
+//   Alert threshold: number of results > 0
+//   Suppression    : stop running for 15 minutes after an alert   <- added in v2.1
+//   Entity mapping : Account -> Name = TargetAccount, NTDomain = TargetDomain
+//                    Host    -> HostName = Computer
+//                    IP      -> Address = SourceIP
+//   Incident       : create incidents ON; alert grouping ON, match all entities, 1 hour
+//
+// Changes vs v1:
+//   - no hard-coded host and no time filter (the rule's lookback controls the window)
+//   - grouped per account + host, not per IP, so a spray from several IPs is one alert
+//   - computer accounts (ending in $) excluded
+//   - empty / "-" IP addresses dropped before choosing the IP entity
+//   - LogonType and SubStatus kept for triage (0xC000006A = wrong password, 0xC0000064 = no such user)
+//   - threshold stays at the production value: >= 5 failures
+//
+// Test history:
+//   v2   (11:53 UTC) 6 x 4625 for labfakeuser -> THREE incidents (3, 4, 5). Entities were identical
+//        in all three alerts, so "match all entities" grouping should have merged them, but each alert
+//        became its own case in the Defender portal (screenshots 33-36).
+//   v2.1 (12:28 UTC) same test with 15-min suppression -> ONE incident (6) with Account, Host and IP
+//        entities (screenshots 40-44).
+// Trade-off: while suppressed (15 min after an alert) the rule cannot alert on a second account.
+//   Production alternative: de-duplicate in the query (e.g. only alert when the newest failure was
+//   ingested since the previous run) so the rule never pauses.
+
+SecurityEvent
+| where EventID == 4625
+| where TargetUserName !endswith "$"
+| extend CleanIP = iff(isempty(IpAddress) or IpAddress == "-", "", IpAddress)
+| summarize FailedAttempts = count(),
+            FirstFailure  = min(TimeGenerated),
+            LastFailure   = max(TimeGenerated),
+            SourceIPs     = make_set_if(CleanIP, isnotempty(CleanIP), 10),
+            LogonTypes    = make_set(LogonType, 5),
+            SubStatuses   = make_set(SubStatus, 5)
+    by TargetAccount = TargetUserName, TargetDomain = TargetDomainName, Computer
+| where FailedAttempts >= 5
+| extend SourceIP = tostring(SourceIPs[0])
