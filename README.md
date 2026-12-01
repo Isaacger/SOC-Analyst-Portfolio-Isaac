@@ -12,7 +12,7 @@ Every project includes the commands I ran, the evidence I collected, what the ev
 | 02 | [Windows Security Event Investigation](02-windows-security-investigation/) | Account lifecycle and logon investigation, failed-logon triage, UTC timeline in PowerShell and Splunk | ✅ Complete |
  03 | [Sysmon Endpoint Monitoring](03-sysmon-endpoint-monitoring/) | Process and network telemetry, config tuning | ✅ Complete |
 | 04 | [Splunk Windows Log Investigation](04-splunk-investigation/) | SPL, field validation, alerts, dashboards | ✅ Complete |
-| 05 | Sentinel Azure SOC Investigation | KQL, analytics rules, incidents | 🚧 Coming soon |
+| 05 | [Sentinel Azure SOC Investigation](05-sentinel-azure-soc-investigation/) | KQL hunting, analytics rules, incident triage, detection tuning | ✅ Complete |
 | 06 | Network Reconnaissance | Nmap discovery and service enumeration (lab only) | 🚧 Coming soon |
 | 07 | Wireshark Traffic Investigation | DNS, TCP, HTTP analysis | 🚧 Coming soon |
 | 08 | Brute Force Detection Engineering | Failed-logon detections in SPL and KQL, thresholds | 🚧 Coming soon |
