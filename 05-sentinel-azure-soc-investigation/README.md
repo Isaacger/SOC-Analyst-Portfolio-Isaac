@@ -1,3 +1,5 @@
+]633;E;printf '[← Back to portfolio](../README.md)\\n\\n';f86c328b-a685-4da2-a818-4b0123564683]633;C[← Back to portfolio](../README.md)
+
 # Sentinel Azure SOC Investigation — Windows Telemetry, KQL Hunting & Detection Engineering
 
 ![Microsoft Sentinel](https://img.shields.io/badge/Microsoft%20Sentinel-SIEM-0078D4?logo=microsoftazure&logoColor=white)
