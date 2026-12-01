@@ -1,3 +1,5 @@
+[← Project 06](../README.md) · [Report](../report/report.md) · [Findings](../analysis/findings.md) · [Timeline](../analysis/timeline.md) · [Evidence index](../report/appendix.md) · [Portfolio](../../README.md)
+
 # Project 06 — Test 1B: Sysmon DNS Comparison
 
 | | |

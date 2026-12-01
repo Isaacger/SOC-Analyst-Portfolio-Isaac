@@ -1,3 +1,5 @@
+[← Project 06](../README.md) · [Report](../report/report.md) · [Findings](../analysis/findings.md) · [Timeline](../analysis/timeline.md) · [Evidence index](../report/appendix.md) · [Portfolio](../../README.md)
+
 # Screenshot captions
 
 Naming: `E<ID>_<YYYY-MM-DD>_<what>.png`. All images are sanitised copies (see [../commands/sanitize-checklist.md](../commands/sanitize-checklist.md)). Times are UTC+2.

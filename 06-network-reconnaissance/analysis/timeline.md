@@ -1,3 +1,5 @@
+[← Project 06](../README.md) · [Report](../report/report.md) · [Findings](../analysis/findings.md) · [Timeline](../analysis/timeline.md) · [Evidence index](../report/appendix.md) · [Portfolio](../../README.md)
+
 # Investigation chronology
 
 All times are scanner-host local time (**UTC+2**). *Target clock* times are converted with the −7 h offset derived in [correlation.md](correlation.md).
@@ -10,7 +12,7 @@ The evidence covers **two work sessions: Friday 27 Nov and Monday 30 Nov 2026**.
 
 | Time | Action | Result | Evidence | Source |
 |---|---|---|---|---|
-| 14:21 | Project scaffold written (README, report template with scope/RoE, isolation and scan command files) | Scope and RoE written down before any scan | (superseded templates, see [../docs/rebuild-log.md](../docs/rebuild-log.md)) | M |
+| 14:21 | Project scaffold written (README, report template with scope/RoE, isolation and scan command files) | Scope and RoE written down before any scan | (working templates, not published) | M |
 | ≤14:34 | Installed Nmap 7.993 and Npcap; verified installer signature and SHA-256 | Authenticode *Valid*, signer Nmap Software LLC | E01 | M |
 | — | Found extracted VM inside OneDrive (syncing); moved to `C:\Lab\VMs` | Troubleshooting | author notes | — |
 | 14:48 | VirtualBox **Snapshot 1** (*Instantánea 1*) taken | Baseline | E05 | I |
@@ -22,7 +24,7 @@ The evidence covers **two work sessions: Friday 27 Nov and Monday 30 Nov 2026**.
 | 15:38 | **Snapshot 2** (*Instantánea 2*) taken, VM powered off | Pre-scan rollback point. I8 ✅ | E05 | I |
 | 15:39:45 | VM booted from Snapshot 2 (`sshd[3900]` starts) | — | E07 (target 08:39:45) | L |
 | 15:44:05 | Console login as `msfadmin` | — | E07 (target 08:44:05) | L |
-| 15:47 | `nmap -sV -T3` top-1000 run, **saved into the Project 05 folder** | 23 open ports | X02, X03 | I |
+| 15:47 | `nmap -sV -T3` top-1000 run, saved into an old working folder (not part of the P06 set) | 23 open ports | X02, X03 | I |
 | 15:47:42–48 | Target logs `sshd` "no identification string" and 2× `rlogind` "illegal port" from `.1` | Footprint of the 15:47 `-sV` | E07 (target 08:47:42–48) | L |
 | 16:08:17–16:08:27 | **Scan 01** `-sn` (ARP) | 3 hosts up, 9.80 s | S01 | H |
 | 16:08:27 | Sysmon EID 3: nmap UDP → `172.20.10.1:53` | DNS lookup at the end of 01 | E08 | I |
@@ -58,4 +60,4 @@ The evidence covers **two work sessions: Friday 27 Nov and Monday 30 Nov 2026**.
 | after 18:04 (saved 18:18) | Sysmon EID 3 query, last 30 min, filtered on `192.168.56.101` | Only OneDrive events shown. Inconclusive, because the filter excludes DNS events | T02 | M |
 | ≤18:27 | Target: `cat dhclient.leases` (no such file), `sudo poweroff` (password refused twice), `rpcinfo -p` (command not found), `date` → `08:33:49 EST` | Time zone **EST** confirmed. No lease file, no rpcinfo | E11 | M |
 | ≤18:32 | VirtualBox host-only DHCP configuration captured | Server `.100`, pool `.101`–`.254`, enabled | E12 | M |
-| 2026-11-30 | Evidence reconciled; final report v4.0 | — | this repository | — |
+| 2026-11-30 | Evidence reconciled; final report | — | this repository | — |

@@ -1,3 +1,5 @@
+[← Project 06](../README.md) · [Report](../report/report.md) · [Findings](../analysis/findings.md) · [Timeline](../analysis/timeline.md) · [Evidence index](../report/appendix.md) · [Portfolio](../../README.md)
+
 # Terminal excerpts (verbatim)
 
 These blocks are copied **unchanged** from the sanitised PowerShell transcript `P06-Sysmon-DNS-Comparison-Sanitized.txt`, which was saved on 2026-11-30 at 18:18. They show two facts that no screenshot covers. The rest of that transcript has been left out: it was unrelated command errors and folder management. Its four Sysmon records duplicate E08.

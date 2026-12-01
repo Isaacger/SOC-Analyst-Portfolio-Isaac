@@ -1,3 +1,5 @@
+[← Project 06](../README.md) · [Report](../report/report.md) · [Findings](../analysis/findings.md) · [Timeline](../analysis/timeline.md) · [Evidence index](../report/appendix.md) · [Portfolio](../../README.md)
+
 # Cross-source correlation
 
 This document shows how I aligned three independent clocks: the Nmap headers, Windows/Sysmon, and the Metasploitable `auth.log`. The alignment lets the evidence be read as one timeline.

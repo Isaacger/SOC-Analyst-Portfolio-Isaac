@@ -1,3 +1,5 @@
+[← Project 06](../README.md) · [Report](../report/report.md) · [Findings](../analysis/findings.md) · [Timeline](../analysis/timeline.md) · [Evidence index](../report/appendix.md) · [Portfolio](../../README.md)
+
 # Scan command record
 
 The commands below are copied **verbatim** from the first line of each raw output file (`# Nmap 7.993 scan initiated … as: …`). That line is written by Nmap itself, so it is the authoritative record of what ran. Nothing here is reconstructed from memory.
@@ -33,4 +35,4 @@ Scanner: `C:\Program Files (x86)\Nmap\nmap.exe`, Nmap 7.993. Working directory: 
 
 | Exact command (from the X02 screenshot) | Started | Where saved | Why it is not part of the P06 set |
 |---|---|---|---|
-| `nmap -sV -T3 192.168.56.101 -oA "C:\LabEvidence\portfolio\05-metasploitable-scan\metasploitable-scan"` | Fri 27 Nov 15:47 +0200 | Project 05 folder (X03) | Top-1000 ports, not the 02 list. Output files were not supplied with this project. It explains the 15:47 `auth.log` entries |
+| `nmap -sV -T3 192.168.56.101 -oA "C:\LabEvidence\portfolio\05-metasploitable-scan\metasploitable-scan"` | Fri 27 Nov 15:47 +0200 | Old working folder `05-metasploitable-scan` from an earlier project plan (X03) | Top-1000 ports, not the 02 list. Output files were not supplied with this project. It explains the 15:47 `auth.log` entries |

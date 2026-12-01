@@ -1,12 +1,13 @@
+[← Project 06](../README.md) · [Report](../report/report.md) · [Findings](../analysis/findings.md) · [Timeline](../analysis/timeline.md) · [Evidence index](../report/appendix.md) · [Portfolio](../../README.md)
+
 # Project 06 — Network Reconnaissance & Defensive Visibility
 
 | | |
 |---|---|
-| Project code | net_recon |
-| Version | 4.0 — final |
+| Status | Complete |
 | Work sessions | **Fri 2026-11-27**: lab build, isolation, scans 01/01b/02/04/05, telemetry · **Mon 2026-11-30**: scan 03 re-run, log review, follow-up evidence (DNS `-n` test, VM time zone, DHCP config), write-up |
 | Report date | 2026-11-30 |
-| Author | Isaac |
+| Author | Isaac De Arco |
 | GitHub folder | `06-network-reconnaissance/` |
 | Time zone | All times are scanner-host local time, **UTC+2**, unless marked *target clock* (see §7.5) |
 
@@ -29,7 +30,7 @@ I ran authorised Nmap reconnaissance from a Windows 10 host against a Metasploit
 - Turn the raw output into prioritised findings and remediation.
 - Correlate scanner-side, endpoint-side and target-side evidence on one timeline.
 
-## 3. Scope and Authorisation (Deliverable 01)
+## 3. Scope and Authorisation
 
 I own every system in scope. The full rationale is in [../docs/scope-and-roe.md](../docs/scope-and-roe.md).
 
@@ -38,7 +39,7 @@ I own every system in scope. The full rationale is in [../docs/scope-and-roe.md]
 | `192.168.56.0/24`, the VirtualBox host-only network on the Lenovo | Phone hotspot subnet (`172.20.10.0/28`) and the phone itself |
 | Metasploitable 2 at `192.168.56.101`: discovery, all-port TCP, `-sV`, top-20 UDP, connect scan | MacBook (workstation, not a target; used only for one negative reachability test) |
 | VirtualBox DHCP server `192.168.56.100`: discovery only | Any internet or carrier address |
-| Reading logs on Metasploitable | Any exploitation (deferred to Project 11), including port 1524 |
+| Reading logs on Metasploitable | Any exploitation, including port 1524. Vulnerability assessment is planned for Project 11 |
 
 **Rules of engagement:** timing no faster than `-T4`; no NSE scripts; host-only adapter only; snapshot before scanning; stop if any isolation check fails.
 
@@ -79,7 +80,7 @@ Checks I1–I8 ran on 2026-11-27, before the scans. The MacBook check (I7) is un
 
 **[Interpretation]** Isolation rests on the combined checks I1–I6: host-only mode, no gateway, no forwarding. The MacBook test (I7) adds a view from outside the lab, but on its own it does not prove isolation. The E06 screenshot has **no timestamp**, so its exact time is [Unknown].
 
-### Topology (Deliverable 02)
+### Topology
 
 See [../docs/topology.md](../docs/topology.md).
 
@@ -106,7 +107,7 @@ Scan 03 ran on **Monday 30 Nov**, after 04 and 05. Its port list is exactly the 
 
 ## 7. Evidence and Results
 
-### 7.1 Host discovery: ARP vs ICMP (Deliverable 03)
+### 7.1 Host discovery: ARP vs ICMP
 
 | IP | Identified as | In 01 (ARP) | In 01b (no ARP ping) | MAC |
 |---|---|---|---|---|
@@ -119,7 +120,7 @@ Scan 03 ran on **Monday 30 Nov**, after 04 and 05. Its port list is exactly the 
 - **[Interpretation]** **Why ARP cannot be blocked on a local segment:** IPv4 over Ethernet cannot deliver any frame without ARP. A host that refused to answer ARP could not talk to its own subnet at all. That makes ARP discovery the most reliable method for an attacker on the same segment, and it cannot be filtered with the host firewalls that block ICMP.
 - **[Confirmed]** `.100` is the VirtualBox DHCP server. The VirtualBox DHCP configuration lists the server address as `192.168.56.100` (E12), and the host that answered at `.100` has a VirtualBox MAC (`08:00:27:21:CB:D2`, S01). The target's address `.101` is the first address in the pool (`.101`–`.254`). **[Unknown]** which lease the target actually holds: there is no lease file at `/var/lib/dhcp3/` (E11).
 
-### 7.2 Port and service scans (Deliverable 04)
+### 7.2 Port and service scans
 
 | Scan | Result | Evidence |
 |---|---|---|
@@ -136,7 +137,7 @@ The full service inventory and risk notes are in [../analysis/findings.md](../an
 - **[Interpretation]** One clue supports a reboot between the two sessions. On Friday, `sshd` started as PID 3900 after the 15:39 boot. On Monday, the PIDs were still only around 4571–4821 (E09). Three days of continuous uptime with hourly cron jobs would have pushed PIDs much higher, so a fresh boot shortly before Monday's scan is more likely.
 - **Tried on 30 Nov:** `rpcinfo -p` on the target returned `command not found` (E11), so there is no RPC port map. Nothing was installed to get one. The explanation stays a **[Hypothesis]**. Next step: `uptime` and `netstat -tlnp` on the target, compared with a new `-p-` scan.
 
-### 7.3 SYN vs connect (Deliverable 05)
+### 7.3 SYN vs connect
 
 | | `-sS` (02) | `-sT` (05) |
 |---|---|---|
@@ -148,7 +149,7 @@ The full service inventory and risk notes are in [../analysis/findings.md](../an
 
 **[Interpretation]** Npcap sends SYN-scan packets below the Windows TCP/IP stack, so the stack never records a connection and Sysmon Event 3 has nothing to log. On the target, the handshake never completes, so `inetd`/`sshd` never accept a connection and write nothing. A connect scan uses normal sockets and is visible at both ends. *Stealth* here means "not logged by applications". The packets still cross the wire, and network monitoring (IDS, flow logs) would see the SYN burst.
 
-### 7.4 Defender-side footprint (Deliverable 07)
+### 7.4 Defender-side footprint
 
 **Target `auth.log`, Friday 27 Nov (E07, captured 16:30):**
 
@@ -199,9 +200,9 @@ The full service inventory and risk notes are in [../analysis/findings.md](../an
 
 The target's clock runs **7 h 00 min behind** the scanner's local time. I derived this from Monday's scan 03 and checked it against three independent Friday anchors: poweroff → snapshot, `sshd` start → reboot, and the 15:47 `-sV` → `sshd`/`rlogind` lines. All three agree to within a minute. **[Confirmed]** The VM's own `date` output shows its time zone as **EST** (E11), which is UTC−5. The scanner runs on UTC+2, so the 7-hour gap is a time-zone difference, not clock error. Details are in [../analysis/correlation.md](../analysis/correlation.md).
 
-## 8. Analysis and Findings (Deliverable 06)
+## 8. Analysis and Findings
 
-No CVE research here, only versions. CVE work belongs to Project 11. Every version string is scanner-reported **[Observed]** and was not checked on the target.
+No CVE research here, only versions. CVE mapping is planned for Project 11 (Vulnerability Assessment). Every version string is scanner-reported **[Observed]** and was not checked on the target.
 
 | # | Port/Proto | Service | Version (S04) | Initial risk note |
 |---|---|---|---|---|
@@ -226,7 +227,7 @@ No CVE research here, only versions. CVE work belongs to Project 11. Every versi
 | Discovery | T1018 Remote System Discovery | Scans 01, 01b (S01, S02) |
 | Discovery | T1046 Network Service Discovery | Scans 02, 03, 04, 05 (S03–S06) |
 
-## 10. Detection / Response / Remediation (Deliverable 08)
+## 10. Detection / Response / Remediation
 
 ### Remediation per service
 
@@ -268,14 +269,16 @@ No CVE research here, only versions. CVE work belongs to Project 11. Every versi
 - The **Spanish keyboard** layout on the VM console was fixed with `sudo loadkeys es` (E03). The typo `ifconfi` is visible and was corrected.
 - **`ping -c 3` fails on Windows** (`Valor incorrecto de la opción -c`, "invalid value for option -c"). Windows uses `-n` (E04).
 - **`--disable-arp-ping`** produced 253 `refresh_hostbatch` errors and a 21× slower sweep. The cause is explained in §7.1.
-- A `-sV` run on **Friday at 15:47** was saved into the Project 05 folder (`C:\LabEvidence\portfolio\05-metasploitable-scan`) with the top-1000 ports. It is kept separately as X02/X03.
+- A `-sV` run on **Friday at 15:47** was saved into an old working folder from an earlier project plan (`05-metasploitable-scan`), not the portfolio's Project 05, with the top-1000 ports. It is kept separately as X02/X03.
 - The planned **scan 03 at Friday 16:18 failed**: `Error #487: Your port specifications are illegal`. It left a 0-byte `.gnmap` (T01). On **Monday at 13:30** it was re-run with an explicit port list and succeeded (S04).
 - On the target, `sudo` was refused twice because of a mistyped password, `/var/lib/dhcp3/` does not exist, and `rpcinfo` is not installed (E11). No software was added to the target.
 - The VirtualBox settings dialog showed **"Invalid settings detected"** (E02). The cause was not recorded. The network page itself is valid.
 
-## 12. Lessons Learned and Interview Summary
+## 12. Lessons Learned and Summary
 
-"I built an isolated VirtualBox lab and, before scanning anything, proved isolation three ways: no gateway or internet on the target, no forwarding on my host, and no reachability from a device outside the lab. I wrote the scope down first, and kept my MacBook and the phone hotspot out of it because I didn't control those networks. Then I ran a staged Nmap workflow: ARP vs ICMP discovery, a full SYN sweep, version detection, top-20 UDP and a connect scan. It found 30 open TCP ports, including a root bind shell, cleartext r-services and exposed databases. Then I switched sides. A SYN scan was invisible to Sysmon and to the target's auth.log, while full-connect and version scans showed up in both. To match the logs up, I had to work out that the target clock was 7 hours behind. The surprise was that my scans had leaked DNS lookups out through the internet-connected hotspot even though the scan packets themselves stayed isolated. So I re-tested with `-n`, which turns DNS lookups off, and wrote it into the rules of engagement. I also confirmed the VM runs on EST, which explained the 7-hour clock gap, and I captured the VirtualBox DHCP configuration to confirm the lab's addressing."
+**In my own words:**
+
+> "I built an isolated VirtualBox lab and, before scanning anything, proved isolation three ways: no gateway or internet on the target, no forwarding on my host, and no reachability from a device outside the lab. I wrote the scope down first, and kept my MacBook and the phone hotspot out of it because I didn't control those networks. Then I ran a staged Nmap workflow: ARP vs ICMP discovery, a full SYN sweep, version detection, top-20 UDP and a connect scan. It found 30 open TCP ports, including a root bind shell, cleartext r-services and exposed databases. Then I switched sides. A SYN scan was invisible to Sysmon and to the target's auth.log, while full-connect and version scans showed up in both. To match the logs up, I had to work out that the target clock was 7 hours behind. The surprise was that my scans had leaked DNS lookups out through the internet-connected hotspot even though the scan packets themselves stayed isolated. So I re-tested with `-n`, which turns DNS lookups off, and wrote it into the rules of engagement. I also confirmed the VM runs on EST, which explained the 7-hour clock gap, and I captured the VirtualBox DHCP configuration to confirm the lab's addressing."
 
 **Lessons**
 1. Isolating the *packets* is not the same as isolating the *tool*. Side effects like DNS lookups follow the host's routing, not the scan target.

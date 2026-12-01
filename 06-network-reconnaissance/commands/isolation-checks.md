@@ -1,3 +1,5 @@
+[← Project 06](../README.md) · [Report](../report/report.md) · [Findings](../analysis/findings.md) · [Timeline](../analysis/timeline.md) · [Evidence index](../report/appendix.md) · [Portfolio](../../README.md)
+
 # Isolation checks (run before any scan)
 
 If any check fails: **STOP. Do not scan.** The results below are from 2026-11-27 and match the report's §4 table.

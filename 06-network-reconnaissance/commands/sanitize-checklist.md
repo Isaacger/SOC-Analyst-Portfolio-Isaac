@@ -1,3 +1,5 @@
+[← Project 06](../README.md) · [Report](../report/report.md) · [Findings](../analysis/findings.md) · [Timeline](../analysis/timeline.md) · [Evidence index](../report/appendix.md) · [Portfolio](../../README.md)
+
 # Sanitisation record
 
 ## Policy
@@ -12,7 +14,7 @@
 | VirtualBox MACs `08:00:27:…` | Kept | Randomly generated virtual NICs on an isolated network, not hardware identifiers. They appear in the raw scan files, which must not be edited, and they are needed for the ARP and identity correlation |
 | Hotspot addresses `172.20.10.1` / `.2` | Kept | RFC 1918 private range and the iPhone hotspot default, so they identify nobody. Needed to show finding F7. *(Personal-hotspot MAC or public IP would be masked. Neither appears.)* |
 | Nmap code-signing certificate details (E01) | Kept | Public certificate of Nmap Software LLC |
-| Author name "Isaac" | Kept | Intentional portfolio attribution |
+| Author name "Isaac De Arco" | Kept | Intentional portfolio attribution |
 | Raw scan files `scans/p06/*` | **Unchanged** | Integrity. Checked against `SHA256SUMS`. They contain no username or hostname |
 
 ## What was masked, file by file

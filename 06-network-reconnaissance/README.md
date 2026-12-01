@@ -1,3 +1,5 @@
+[← Back to portfolio](../README.md)
+
 # Project 06 — Network Reconnaissance & Defensive Visibility
 
 > Authorised Nmap reconnaissance of an isolated VirtualBox lab, followed by a defender's-eye review of what each scan left behind on the scanner (Sysmon) and on the target (`auth.log`). No exploitation.
@@ -10,8 +12,43 @@
 | Telemetry | Sysmon Event 3 (scanner), `/var/log/auth.log` (target) |
 | ATT&CK | T1018 Remote System Discovery, T1046 Network Service Discovery |
 | Sessions | Fri 2026-11-27 · Mon 2026-11-30 (UTC+2) |
-| Status | **Final, v4.0** |
-| Report | [report/report.md](report/report.md) · [PDF](report/Project06_Report.pdf) |
+| Status | ✅ Complete |
+| Report | [report/report.md](report/report.md) |
+
+## Lab topology
+
+```mermaid
+flowchart TB
+    subgraph OUT["OUT OF SCOPE"]
+        PHONE["iPhone hotspot 172.20.10.0/28<br/>gateway + DNS 172.20.10.1"]
+        MAC["MacBook<br/>workstation, not a target"]
+    end
+    subgraph SCN["SCANNER · Lenovo"]
+        WIFI["Wi-Fi<br/>172.20.10.2"]
+        HO["Host-only adapter<br/>192.168.56.1<br/>no IP forwarding (E04)"]
+    end
+    subgraph LAB["IN SCOPE · lab network"]
+        DHCP["VirtualBox DHCP server<br/>192.168.56.100<br/>pool .101–.254"]
+        MSF["Metasploitable 2 · target<br/>192.168.56.101<br/>08:00:27:83:F3:CA"]
+    end
+    PHONE --- WIFI
+    WIFI -. "Nmap DNS lookups (F7)<br/>fixed with -n" .-> PHONE
+    HO == "Nmap scans 01–05" ==> MSF
+    HO -- "discovery only" --> DHCP
+    MAC -. "ping: 100% loss (E06)" .-x MSF
+
+    classDef out fill:#fee2e2,stroke:#dc2626,color:#0f172a
+    classDef scn fill:#dbeafe,stroke:#2563eb,color:#0f172a
+    classDef lab fill:#dcfce7,stroke:#16a34a,color:#0f172a
+    class PHONE,MAC out
+    class WIFI,HO scn
+    class DHCP,MSF lab
+    style OUT fill:#fff5f5,stroke:#dc2626,color:#991b1b
+    style SCN fill:#f8fafc,stroke:#94a3b8,color:#334155
+    style LAB fill:#f0fdf4,stroke:#16a34a,color:#166534
+```
+
+Details and the host table: [docs/topology.md](docs/topology.md) · Scope rationale: [docs/scope-and-roe.md](docs/scope-and-roe.md)
 
 ## Key results
 
@@ -41,13 +78,13 @@
 
 | Path | Purpose |
 |---|---|
-| `report/` | Report (`.md` + `.pdf`) and evidence appendix |
+| `report/` | Full report and evidence appendix |
 | `analysis/` | Findings, timeline, cross-source correlation |
-| `docs/` | Topology, scope and RoE, Test 1B (Sysmon DNS comparison), open items, rebuild log |
+| `docs/` | Topology, scope and RoE, Test 1B (Sysmon DNS comparison), open items |
 | `commands/` | Exact commands, isolation checks, verbatim terminal excerpts, sanitisation record |
 | `scans/p06/` | Raw Nmap output, **unedited**, with `SHA256SUMS` |
 | `screenshots/` | Sanitised evidence E01–E12, captions in `screenshots/README.md` |
-| `evidence-separated/` | A duplicate (X01) and Project 05 material (X02–X03), kept apart from the P06 set |
+| `evidence-separated/` | A duplicate (X01) and an earlier exploratory `-sV` scan (X02–X03), kept apart from the P06 set |
 
 ## Privacy
 

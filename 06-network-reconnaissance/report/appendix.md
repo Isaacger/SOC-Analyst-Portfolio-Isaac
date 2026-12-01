@@ -1,3 +1,5 @@
+[← Project 06](../README.md) · [Report](../report/report.md) · [Findings](../analysis/findings.md) · [Timeline](../analysis/timeline.md) · [Evidence index](../report/appendix.md) · [Portfolio](../../README.md)
+
 # Appendix: evidence index and integrity
 
 ## A. Screenshot evidence (`screenshots/`)
@@ -44,8 +46,8 @@ To verify integrity, run this from `scans/p06/`: `sha256sum -c SHA256SUMS`. In P
 | ID | File | Why separated |
 |---|---|---|
 | X01 | `duplicates/X01_2026-11-27_forwarding-recheck.png` | The same forwarding check as E04, repeated about 10 minutes later with an identical result. Kept to show the check was repeated, but not cited as independent proof |
-| X02 | `project05-scan/X02_2026-11-27_p05-nmap-sV-top1000.png` | A `-sV` run at 15:47, saved to the **Project 05** folder with top-1000 ports. Not part of the P06 scan set. Used **only** to explain the 15:47 `auth.log` lines (clock check V3) |
-| X03 | `project05-scan/X03_2026-11-27_p05-output-files.png` | Directory listing of X02's output files (15:47). Same reason |
+| X02 | `earlier-sV-scan/X02_2026-11-27_earlier-nmap-sV-top1000.png` | A `-sV` run at 15:47 with top-1000 ports, saved to an old working folder from an earlier project plan (`05-metasploitable-scan`), not the portfolio's Project 05. Not part of the P06 scan set. Used **only** to explain the 15:47 `auth.log` lines (clock check V3) |
+| X03 | `earlier-sV-scan/X03_2026-11-27_earlier-sV-output-files.png` | Directory listing of X02's output files (15:47). Same reason |
 
 ## D. Chain of custody: originals → published copies
 

@@ -13,7 +13,7 @@ Every project includes the commands I ran, the evidence I collected, what the ev
 | 03 | [Sysmon Endpoint Monitoring](03-sysmon-endpoint-monitoring/) | Process and network telemetry, config tuning | ✅ Complete |
 | 04 | [Splunk Windows Log Investigation](04-splunk-investigation/) | SPL, field validation, alerts, dashboards | ✅ Complete |
 | 05 | [Sentinel Azure SOC Investigation](05-sentinel-azure-soc-investigation/) | KQL hunting, analytics rules, incident triage, detection tuning | ✅ Complete |
-| 06 | Network Reconnaissance | Nmap discovery and service enumeration (lab only) | 🚧 Coming soon |
+| 06 | [Network Reconnaissance and Defensive Visibility](06-network-reconnaissance/) | Nmap discovery and service enumeration in an isolated lab, plus the scan footprint in Sysmon and auth.log | ✅ Complete |
 | 07 | Wireshark Traffic Investigation | DNS, TCP, HTTP analysis | 🚧 Coming soon |
 | 08 | Brute Force Detection Engineering | Failed-logon detections in SPL and KQL, thresholds | 🚧 Coming soon |
 | 09 | Phishing Investigation | Headers, URLs, IOCs, verdict | 🚧 Coming soon |

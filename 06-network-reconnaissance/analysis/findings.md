@@ -1,8 +1,10 @@
+[← Project 06](../README.md) · [Report](../report/report.md) · [Findings](../analysis/findings.md) · [Timeline](../analysis/timeline.md) · [Evidence index](../report/appendix.md) · [Portfolio](../../README.md)
+
 # Findings and remediation analysis
 
 **Target:** `192.168.56.101` (Metasploitable 2)
 **Sources:** `scans/p06/02-tcp-all.*` (S03), `03-versions.*` (S04), `04-udp-top20.*` (S05), E07–E12, T01–T02
-**Rule:** an open port means Nmap got a response it reads as open. A version string is a banner, not proof of the installed package. No CVEs are assigned and nothing was exploited. CVE work belongs to Project 11.
+**Rule:** an open port means Nmap got a response it reads as open. A version string is a banner, not proof of the installed package. No CVEs are assigned and nothing was exploited. CVE mapping is planned for Project 11 (Vulnerability Assessment).
 
 ## 1. TCP service inventory
 

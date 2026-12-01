@@ -1,3 +1,5 @@
+[← Project 06](../README.md) · [Report](../report/report.md) · [Findings](../analysis/findings.md) · [Timeline](../analysis/timeline.md) · [Evidence index](../report/appendix.md) · [Portfolio](../../README.md)
+
 # Scope and Rules of Engagement
 
 ## Principle
@@ -19,7 +21,7 @@
 | MacBook | It is my analysis workstation, not a target. It sits on the hotspot network, which I do not control. Its only role was one negative reachability test (E06) |
 | Phone hotspot and its subnet (`172.20.10.0/28`) | The phone acts as a router, and behind it is the mobile carrier's network. Any device that joins shares the subnet. One typo (`/24` instead of `/28`, or the wrong interface) would send packets to systems I have no permission to touch. Carriers may also flag or block scan traffic |
 | Internet and carrier addresses | No authorisation |
-| Exploitation of any kind, including 1524/tcp | Deferred to Project 11 |
+| Exploitation of any kind, including 1524/tcp | Not authorised. This project is reconnaissance only |
 
 | | Host-only 192.168.56.0/24 | Hotspot |
 |---|---|---|
@@ -49,4 +51,4 @@
 | Packets stayed in scope | ✅ for scan traffic. ⚠️ DNS lookups went to the hotspot on 27 Nov. Fixed with `-n` (rule 6) | E08, E10 |
 | 6 `-n` | ✅ follow-up test, 30 Nov 18:04 | E10 |
 
-*Signed: Isaac, 2026-11-27.*
+*Signed: Isaac De Arco, 2026-11-27.*

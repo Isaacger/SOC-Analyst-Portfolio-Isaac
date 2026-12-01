@@ -1,0 +1,14 @@
+# Unmasked originals are kept privately and never committed
+private-originals/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Never commit secrets
+*.env
+.env*
+*.pem
+*.key
+*.pfx

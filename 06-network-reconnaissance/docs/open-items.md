@@ -1,3 +1,5 @@
+[← Project 06](../README.md) · [Report](../report/report.md) · [Findings](../analysis/findings.md) · [Timeline](../analysis/timeline.md) · [Evidence index](../report/appendix.md) · [Portfolio](../../README.md)
+
 # Open items and residual limitations
 
 Status after the follow-up evidence collected on 2026-11-30. None of these items blocks the project. Each one is stated in the report with the right label.
