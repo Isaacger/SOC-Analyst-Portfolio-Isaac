@@ -1,0 +1,5 @@
+# Nmap 7.993 scan initiated Fri Nov 27 16:08:17 2026 as: "C:\\Program Files (x86)\\Nmap\\nmap.exe" -sn -oA 01-discovery 192.168.56.0/24
+Host: 192.168.56.100 ()	Status: Up
+Host: 192.168.56.101 ()	Status: Up
+Host: 192.168.56.1 ()	Status: Up
+# Nmap done at Fri Nov 27 16:08:27 2026 -- 256 IP addresses (3 hosts up) scanned in 9.80 seconds

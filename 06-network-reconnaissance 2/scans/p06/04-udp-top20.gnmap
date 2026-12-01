@@ -1,0 +1,4 @@
+# Nmap 7.993 scan initiated Fri Nov 27 16:19:26 2026 as: "C:\\Program Files (x86)\\Nmap\\nmap.exe" -sU --top-ports 20 -oA 04-udp-top20 192.168.56.101
+Host: 192.168.56.101 ()	Status: Up
+Host: 192.168.56.101 ()	Ports: 53/open/udp//domain///, 67/closed/udp//dhcps///, 68/open|filtered/udp//dhcpc///, 69/open|filtered/udp//tftp///, 123/closed/udp//ntp///, 135/closed/udp//msrpc///, 137/open/udp//netbios-ns///, 138/open|filtered/udp//netbios-dgm///, 139/closed/udp//netbios-ssn///, 161/closed/udp//snmp///, 162/closed/udp//snmptrap///, 445/closed/udp//microsoft-ds///, 500/closed/udp//isakmp///, 514/closed/udp//syslog///, 520/closed/udp//route///, 631/closed/udp//ipp///, 1434/closed/udp//ms-sql-m///, 1900/closed/udp//upnp///, 4500/closed/udp//nat-t-ike///, 49152/closed/udp/////
+# Nmap done at Fri Nov 27 16:19:41 2026 -- 1 IP address (1 host up) scanned in 15.82 seconds
