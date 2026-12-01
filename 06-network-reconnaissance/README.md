@@ -2,7 +2,16 @@
 
 # Project 06 — Network Reconnaissance & Defensive Visibility
 
-> Authorised Nmap reconnaissance of an isolated VirtualBox lab, followed by a defender's-eye review of what each scan left behind on the scanner (Sysmon) and on the target (`auth.log`). No exploitation.
+![Nmap](https://img.shields.io/badge/Nmap-7.993-0E83CD)
+![Lab](https://img.shields.io/badge/lab-isolated%20VirtualBox-6E40C9)
+![Telemetry](https://img.shields.io/badge/telemetry-Sysmon%20%C2%B7%20auth.log-2E7D32)
+![MITRE ATT&CK](https://img.shields.io/badge/MITRE%20ATT%26CK-T1018%20%C2%B7%20T1046-B22222)
+
+Authorised Nmap reconnaissance of an isolated VirtualBox lab, followed by a defender's-eye review of what each scan left behind on the scanner (Sysmon) and on the target (`auth.log`). No exploitation.
+
+**Quick links:** [Full report](report/report.md) · [Findings](analysis/findings.md) · [Timeline](analysis/timeline.md) · [Evidence index](report/appendix.md) · [Scope & RoE](docs/scope-and-roe.md) · [Scan commands](commands/scan-commands.ps1)
+
+---
 
 | Item | Value |
 |---|---|
@@ -93,3 +102,7 @@ Windows and macOS usernames and hostnames are masked, and image metadata is stri
 ## Limitations
 
 These are scanner-reported versions only: no CVEs were assigned and nothing was exploited. UDP coverage was the top 20 ports. Sysmon coverage is partial. The VM reboot between sessions is inferred, not confirmed (`rpcinfo` is not on the target). See [docs/open-items.md](docs/open-items.md).
+
+---
+
+**Author:** Isaac De Arco · [LinkedIn](https://www.linkedin.com/in/isaacdearcosalcedo) · Junior SOC Analyst / Blue Team

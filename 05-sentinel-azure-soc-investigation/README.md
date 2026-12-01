@@ -1,13 +1,13 @@
+[← Back to portfolio](../README.md)
 
-
-# Sentinel Azure SOC Investigation — Windows Telemetry, KQL Hunting & Detection Engineering
+# Project 05 — Sentinel Azure SOC Investigation
 
 ![Microsoft Sentinel](https://img.shields.io/badge/Microsoft%20Sentinel-SIEM-0078D4?logo=microsoftazure&logoColor=white)
 ![KQL](https://img.shields.io/badge/KQL-13%20queries-5C2D91)
 ![MITRE ATT&CK](https://img.shields.io/badge/MITRE%20ATT%26CK-T1110.001%20%C2%B7%20T1136.001%20%C2%B7%20T1098-B22222)
 ![Status](https://img.shields.io/badge/detections-validated-2E7D32)
 
-A hands-on, end-to-end blue-team lab: a Windows Server 2022 endpoint in Azure sends Security events through the **Azure Monitor Agent** and a **Data Collection Rule** to **Log Analytics**, where **Microsoft Sentinel** hunts with KQL, detects password guessing and admin-account persistence, and raises incidents that are triaged, classified and closed.
+**Windows telemetry, KQL hunting and detection engineering in Microsoft Sentinel.** A hands-on, end-to-end blue-team lab: a Windows Server 2022 endpoint in Azure sends Security events through the **Azure Monitor Agent** and a **Data Collection Rule** to **Log Analytics**, where **Microsoft Sentinel** hunts with KQL, detects password guessing and admin-account persistence, and raises incidents that are triaged, classified and closed.
 
 What makes the project worth reading is what went wrong. I troubleshot a connector that said "Connected" but sent no data. I found two flaws in my own detection rule, fixed them, tested the fix, and found it **didn't fully work**. I then diagnosed why and fixed it again. That took the rule from **2 incidents per attack → 3 → 1**.
 
@@ -169,5 +169,3 @@ Two v1 incidents were closed without a classification, and the portal wouldn't l
 ---
 
 **Author:** Isaac De Arco · [LinkedIn](https://www.linkedin.com/in/isaacdearcosalcedo) · Junior SOC Analyst / Blue Team
-
-Licensed under the [MIT License](LICENSE).

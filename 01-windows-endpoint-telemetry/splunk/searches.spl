@@ -22,6 +22,6 @@ index=main LogName=Security EventCode=4625
 | stats count earliest(_time) AS first_seen latest(_time) AS last_seen BY host
 | convert ctime(first_seen) ctime(last_seen)
 
-``` End-to-end check (item 05): find the marked test event. ```
+``` End-to-end check: find the marked test event. ```
 index=main EventCode=4688 "splunk-e2e-test"
 | table _time host source EventCode

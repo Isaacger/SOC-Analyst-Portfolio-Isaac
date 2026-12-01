@@ -1,4 +1,4 @@
-﻿# Project 01 - Item 02: include command lines in Security Event 4688
+﻿# Project 01: include command lines in Security Event 4688
 # Run in Windows PowerShell as Administrator.
 # Windows 10 Home has no Group Policy editor, so the policy's registry value is set directly.
 

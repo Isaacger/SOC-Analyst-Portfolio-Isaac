@@ -1,29 +1,75 @@
-# Cybersecurity Portfolio: SOC Analyst
+# Isaac De Arco — SOC Analyst Portfolio
 
-Hands on projects from my home lab, built to show the practical skills of a Junior SOC / Security Analyst: collecting endpoint telemetry, investigating events, building detections, and documenting findings so another analyst can reproduce them.
+![Role](https://img.shields.io/badge/role-Junior%20SOC%20Analyst%20%2F%20Blue%20Team-1F6FEB)
+![SIEM](https://img.shields.io/badge/SIEM-Splunk%20%C2%B7%20Microsoft%20Sentinel-65A637)
+![Projects](https://img.shields.io/badge/projects-6%20complete-2E7D32)
+![Practice](https://img.shields.io/badge/LetsDefend-2%20alerts-6E40C9)
 
-Every project includes the commands I ran, the evidence I collected, what the evidence proves (and what it doesn't), and the problems I hit along the way.
+Hands-on projects from my own home lab. They show the day-to-day skills of a SOC analyst: collecting endpoint telemetry, investigating Windows events, writing detections in **SPL** and **KQL**, testing and tuning them, and documenting findings so another analyst can reproduce them.
+
+Every project includes the commands I ran, the evidence I collected, **what the evidence proves and what it doesn't**, and the problems I hit along the way.
+
+[LinkedIn](https://www.linkedin.com/in/isaacdearcosalcedo) · [Projects](#projects) · [Highlights](#highlights) · [Practice labs](#practice-labs) · [Skills](#skills-and-tools)
+
+---
+
+## Highlights
+
+| | Story | Project |
+|---|---|---|
+| 🔁 | **Found a flaw in my own detection, fixed it, and proved the fix didn't fully work.** Diagnosed why and fixed it again: 2 incidents per attack → 3 → **1**. | [05 · Sentinel](05-sentinel-azure-soc-investigation/) |
+| 🛑 | **My monitoring tool was silently blocking every executable on the machine.** Traced it to Sysmon Event 27 in the same second and fixed it with one setting. | [01 · Telemetry](01-windows-endpoint-telemetry/) |
+| 📉 | **Cut Sysmon noise by 99% per hour** and proved process, network, file and DNS visibility survived, with config hashes matching what ran. | [03 · Sysmon](03-sysmon-endpoint-monitoring/) |
+| 📡 | **My scans were isolated, but their DNS lookups weren't.** Found the leak in Sysmon and fixed it in the rules of engagement. | [06 · Recon](06-network-reconnaissance/) |
 
 ## Projects
 
-| # | Project | Focus | Status |
-|---|---|---|---|
-| 01 | [Windows Endpoint Telemetry and SIEM Integration](01-windows-endpoint-telemetry/) | Sysmon, Windows audit policy, Splunk Universal Forwarder, end-to-end log validation | ✅ Complete |
-| 02 | [Windows Security Event Investigation](02-windows-security-investigation/) | Account lifecycle and logon investigation, failed-logon triage, UTC timeline in PowerShell and Splunk | ✅ Complete |
-| 03 | [Sysmon Endpoint Monitoring: From Noise to Signal](03-sysmon-endpoint-monitoring/) | Curated Sysmon config, 99% less noise, process/network/file/DNS visibility proven | ✅ Complete |
-| 04 | [Windows Security Investigation with Splunk](04-splunk-investigation/) | SPL hunting across Security and Sysmon events, a validated failed-logon alert, dashboard | ✅ Complete |
-| 05 | [Sentinel Azure SOC Investigation](05-sentinel-azure-soc-investigation/) | KQL hunting, analytics rules, incident triage, detection tuning | ✅ Complete |
-| 06 | [Network Reconnaissance and Defensive Visibility](06-network-reconnaissance/) | Nmap discovery and service enumeration in an isolated lab, plus the scan footprint in Sysmon and auth.log | ✅ Complete |
-| 07 | Wireshark Traffic Investigation | DNS, TCP, HTTP analysis | 🚧 Coming soon |
-| 08 | Brute Force Detection Engineering | Failed-logon detections in SPL and KQL, thresholds | 🚧 Coming soon |
-| 09 | Phishing Investigation | Headers, URLs, IOCs, verdict | 🚧 Coming soon |
-| 10 | Malware Static Analysis | Hashes, strings, imports (safe samples only) | 🚧 Coming soon |
-| 11 | Vulnerability Assessment | Scanning an isolated vulnerable target, prioritised findings | 🚧 Coming soon |
-| 12 | MITRE Detection Mapping and SOC Automation | ATT&CK-mapped detections, Python/PowerShell tooling | 🚧 Coming soon |
+| # | Project | What I did | Tools | Status |
+|---|---|---|---|---|
+| 01 | [Windows Endpoint Telemetry into Splunk Cloud](01-windows-endpoint-telemetry/) | Built and validated an endpoint-to-SIEM pipeline; proved events arrive unchanged; fixed a self-blocking Sysmon config | Windows auditing · Sysmon · Splunk UF | ✅ Complete |
+| 02 | [Windows Security Event Investigation](02-windows-security-investigation/) | Rebuilt an admin account's life from creation to deletion in one UTC timeline; separated typos from password guessing by SubStatus | PowerShell · Splunk · Event XML | ✅ Complete |
+| 03 | [Sysmon Endpoint Monitoring: From Noise to Signal](03-sysmon-endpoint-monitoring/) | Curated a Sysmon config: 99% less noise, visibility proven by tests and a GUID process tree | Sysmon · Splunk | ✅ Complete |
+| 04 | [Windows Security Investigation with Splunk](04-splunk-investigation/) | 7 SPL hunting searches, a scheduled failed-logon alert validated with a controlled test, dashboard | Splunk SPL · Sysmon | ✅ Complete |
+| 05 | [Sentinel Azure SOC Investigation](05-sentinel-azure-soc-investigation/) | Azure telemetry pipeline, KQL hunting, brute-force and persistence detections tested and tuned | Microsoft Sentinel · KQL · Azure | ✅ Complete |
+| 06 | [Network Reconnaissance and Defensive Visibility](06-network-reconnaissance/) | Scoped Nmap recon of an isolated lab, then traced every scan's footprint in Sysmon and `auth.log` | Nmap · VirtualBox · Sysmon | ✅ Complete |
+| 07 | Wireshark Traffic Investigation | DNS, TCP and HTTP analysis | Wireshark | 🚧 Coming soon |
+| 08 | Brute Force Detection Engineering | Failed-logon detections in SPL and KQL, threshold tuning | Splunk · Sentinel | 🚧 Coming soon |
+| 09 | Phishing Investigation | Headers, URLs, IOCs, verdict | Email analysis | 🚧 Coming soon |
+| 10 | Malware Static Analysis | Hashes, strings, imports (safe samples only) | Static analysis tools | 🚧 Coming soon |
+| 11 | Vulnerability Assessment | Scanning an isolated vulnerable target, prioritised findings | Vulnerability scanners | 🚧 Coming soon |
+| 12 | MITRE Detection Mapping and SOC Automation | ATT&CK-mapped detections, Python and PowerShell tooling | Python · PowerShell | 🚧 Coming soon |
+
+## How each project is organised
+
+Every project follows the same layout, so you can find things quickly:
+
+| Section | What you'll find |
+|---|---|
+| **README** | The story in two minutes: diagram, results at a glance, what went wrong and what I learned, MITRE mapping, limitations |
+| **`docs/report.md`** | The full write-up: scope, method, evidence, analysis, troubleshooting |
+| **`docs/evidence-register.md`** | Every screenshot, numbered `E01…` in lab order, with what it proves |
+| **Queries and commands** | SPL, KQL and PowerShell exactly as run, each with its purpose and false positives |
+| **Evidence labels** | Conclusions are marked *Observed*, *Confirmed*, *Interpretation*, *Hypothesis* or *Unknown* |
 
 ## Practice labs
 
-Guided exercises from SOC training platforms (mainly LetsDefend) are in [practice/](practice/). They are kept separate from the numbered projects above, which I built and evidenced in my own lab.
+Guided alert investigations from LetsDefend, kept separate from the projects above, which I built and evidenced in my own lab.
+
+| Alert | Topic | Verdict |
+|---|---|---|
+| [SOC282 – Phishing Alert – Deceptive Mail Detected](practice/letsdefend/SOC282-phishing-deceptive-mail/) | Phishing link → malware execution, containment, Level 2 hand-off | True Positive |
+| [SOC176 – RDP Brute Force Detected](practice/letsdefend/SOC176-rdp-brute-force/) | External RDP brute force followed by a successful logon | True Positive |
+
+## Skills and tools
+
+| Area | Skills |
+|---|---|
+| **SIEM** | Splunk Cloud (SPL, scheduled alerts, dashboards, Universal Forwarder) · Microsoft Sentinel (KQL, analytics rules, entity mapping, incidents) |
+| **Endpoint telemetry** | Windows Security auditing (4624, 4625, 4688, 4720, 4732, 4776 and more) · Sysmon configuration and tuning |
+| **Detection engineering** | Writing, testing and tuning detections · false-positive analysis · MITRE ATT&CK mapping |
+| **Investigation** | Timeline building · cross-source correlation · clock normalisation · evidence handling and sanitisation |
+| **Network** | Nmap discovery and service enumeration · scoping and rules of engagement · lab isolation |
+| **Cloud and scripting** | Azure (Log Analytics, Monitor Agent, DCR, Run Command) · PowerShell · Azure CLI |
 
 ## Lab
 
@@ -31,15 +77,17 @@ Guided exercises from SOC training platforms (mainly LetsDefend) are in [practic
 |---|---|
 | Windows endpoint | Lenovo laptop, Windows 10, Sysmon, Microsoft Defender |
 | Analyst workstation | MacBook Pro, macOS |
-| SIEM | Splunk Cloud; Microsoft Sentinel planned for Project 05 |
+| SIEM | Splunk Cloud (Projects 01–04) · Microsoft Sentinel on Azure (Project 05) |
+| Isolated network lab | VirtualBox host-only network with Metasploitable 2 (Project 06) |
 
 ## Ground rules
 
-- All testing is done only on devices and accounts I own.
+- All testing is done only on devices and accounts I own, or on training platforms built for it.
 - No vulnerable target is ever exposed to the internet.
-- Published evidence is sanitised: no usernames, hostnames, email addresses, SIDs, full IP addresses or credentials.
+- Published evidence is sanitised: no usernames, hostnames, email addresses, SIDs, real IP addresses or credentials.
 
 ---
 
-© 2026 Isaac De Arco.  All rights reserved. You are welcome to read this work; please ask before reusing or republishing any part of it.
-GRacIaS! :)
+**Isaac De Arco** · Junior SOC Analyst / Blue Team · [LinkedIn](https://www.linkedin.com/in/isaacdearcosalcedo)
+
+© 2026 Isaac De Arco. All rights reserved. You're welcome to read this work; please ask before reusing or republishing any part of it.

@@ -1,4 +1,4 @@
-﻿# Project 02 scenario, as run (Admin PowerShell). Times are UTC. No real passwords in this file.
+# Project 02 scenario, as run (Admin PowerShell). Times are UTC. No real passwords in this file.
 
 # ---- Session 1: 20 Nov 2026 ----
 $start = Get-Date; $start.ToUniversalTime()

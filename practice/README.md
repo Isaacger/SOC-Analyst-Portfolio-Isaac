@@ -7,4 +7,4 @@ Guided exercises completed on SOC training platforms (mainly LetsDefend). They a
 | Platform | Alert | Topic | Verdict | Write-up |
 |---|---|---|---|---|
 | LetsDefend | SOC282 – Phishing Alert – Deceptive Mail Detected | Phishing link → malware execution, containment, escalation | True Positive | [SOC282](letsdefend/SOC282-phishing-deceptive-mail/) |
-| LetsDefend | SOC176 – RDP Brute Force Detected | RDP brute force followed by a successful logon (4625 → 4624) | True Positive | [SOC176](letsdefend/SOC102-bruteforce/letsdefend-SOC102-bruteforce/) |
+| LetsDefend | SOC176 – RDP Brute Force Detected | External RDP brute force followed by a successful logon (4625 → 4624) | True Positive | [SOC176](letsdefend/SOC176-rdp-brute-force/) |

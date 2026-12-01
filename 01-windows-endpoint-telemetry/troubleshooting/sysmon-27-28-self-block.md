@@ -1,3 +1,5 @@
+[← Project 01](../README.md) · [Full report](../docs/report.md) · [Evidence register](../docs/evidence-register.md) · [Portfolio](../../README.md)
+
 # Troubleshooting: Sysmon configuration silently blocking executables (Events 27/28)
 
 **Project:** 01 – Windows Endpoint Telemetry and SIEM Integration
@@ -41,7 +43,7 @@ Result:
 - Sysmon logged **Event 27 – File Block Executable** in the same second: `Image: powershell.exe`, `TargetFilename: C:\LabEvidence\blocktest.exe`.
 - Sysmon was also logging **Event 28 – File Block Shredding** every minute: `svchost.exe` (Local Service) blocked from deleting `C:\Windows\System32\sru\SRU.log`, i.e. normal Windows resource-usage (SRUM) maintenance was being blocked.
 
-Full sanitised output: `2026-11-18_sysmon-self-block_before.txt`.
+Full sanitised output: [before](2026-11-18_sysmon-self-block_before.txt).
 
 ## 5. Root cause
 
@@ -65,7 +67,7 @@ Rollback: re-apply the original `sysmon-all.xml` with `sysmon64 -c`.
 | Event 27/28 since the fix | Every minute | 0 |
 | After reboot (baseline at 14:30) | — | Hash and `include` rules unchanged |
 
-Process Explorer was then installed and ran normally. Full output: `2026-11-18_sysmon-self-block_after.txt`.
+Process Explorer was then installed and ran normally. Full output: [after](2026-11-18_sysmon-self-block_after.txt).
 
 ## 8. Triage classification of the Event 28 alerts
 
@@ -82,6 +84,6 @@ Process Explorer was then installed and ran normally. Full output: `2026-11-18_s
 - After any Sysmon configuration change: record the config hash, confirm with `sysmon64 -c`, and run a harmless copy test.
 - Treat Event 27/28 as high-signal: an unexpected block event means either an attack was stopped or the configuration is wrong. Both need attention.
 
-## 11. Interview summary (30 seconds)
+## 11. In my own words
 
 > Tools were silently failing to install on my endpoint. I reproduced it with a benign file copy and correlated the failure to a Sysmon Event 27 in the same second. The root cause was an empty exclude rule on a blocking event type, which turned my monitoring config into an accidental application-control policy. I changed that one setting, verified the new config hash, repeated the test, and confirmed zero new block events afterwards.
