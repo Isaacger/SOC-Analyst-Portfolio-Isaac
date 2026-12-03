@@ -1,6 +1,6 @@
 # Project 07: Wireshark Traffic Investigation
 
-Packet-level analysis of my own lab traffic between a Windows 10 host (192.168.56.1) and Metasploitable2 (192.168.56.101) on a VirtualBox host-only network: TCP handshake, HTTP vs HTTPS, DNS, a Nmap SYN scan read from the packets, and correlation with Sysmon on the endpoint. The full write-up is in `report.md`; times are UTC.
+Packet level analysis of my own lab traffic between a Windows 10 host (192.168.56.1) and Metasploitable2 (192.168.56.101) on a VirtualBox host-only network: TCP handshake, HTTP vs HTTPS, DNS, a Nmap SYN scan read from the packets, and correlation with Sysmon on the endpoint. The full write up is in `report.md`; times are UTC.
 
 ## Structure
 
