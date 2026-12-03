@@ -1,0 +1,34 @@
+# Project 07 - Wireshark filters used (one line each: filter  # what it shows)
+
+# Capture filter (set before capturing, BPF syntax)
+host 192.168.56.101                                   # capture only packets to or from the lab target
+
+# Display filters - p07-lab
+tcp.port == 80                                        # all packets of the curl HTTP session (handshake, GET, 200, close)
+http.request                                          # the HTTP request in plain text (method, URI, Host, User-Agent)
+tcp.stream eq 0                                       # the single curl TCP stream, used by Follow > TCP Stream
+ip.dst==192.168.56.101 && tcp.flags.syn==1 && tcp.flags.ack==0 && tcp.srcport!=46139   # Nmap SYN probes (curl's SYN excluded by its source port)
+ip.src==192.168.56.101 && tcp.flags.syn==1 && tcp.flags.ack==1                         # SYN/ACK replies: open ports (plus curl's handshake)
+ip.src==192.168.56.101 && tcp.flags.reset==1                                           # RST/ACK replies: closed ports
+ip.src==192.168.56.1 && tcp.flags.reset==1                                             # scanner side RSTs to open ports: the half-open signature
+tcp.srcport == 48871                                  # every Nmap probe (Nmap reused one source port for the whole scan)
+tcp.window_size_value == 1024 && tcp.flags.syn==1 && tcp.flags.ack==0                  # Nmap SYN fingerprint: window 1024
+arp                                                   # Nmap's ARP host discovery just before the scan
+
+# Display filters - DNS
+dns                                                   # DNS query and response pair
+dns.flags.response == 0                               # queries only
+dns.flags.response == 1                               # responses only
+dns.time                                              # response time, added to the response by Wireshark
+dns.id == 0x0002                                      # the A query and its response, paired by transaction ID
+dns.flags.authoritative == 1                          # authoritative answers (the server's own localhost zone)
+dns.flags.rcode == 2                                  # SERVFAIL: the reverse lookup nslookup makes for the server itself
+
+# Display filters - HTTPS (separate capture, never shared)
+tcp port 443                                          # capture filter for the HTTPS capture
+tls.handshake.extensions_server_name == "example.com" # the ClientHello for example.com (stream 52)
+tcp.stream == 52                                      # every packet of the example.com connection
+tls.handshake.type == 1                               # ClientHello: SNI (server_name) visible in plain text
+tls.handshake.type == 2                               # ServerHello: negotiated TLS version
+tls.handshake.type == 11                              # Certificate message: visible in clear only with TLS 1.2
+tls.app_data                                          # encrypted application data: content not readable

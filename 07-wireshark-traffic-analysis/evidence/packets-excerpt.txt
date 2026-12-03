@@ -1,0 +1,382 @@
+Project 07 - packet excerpt from pcap/p07-lab-share.pcap (frame numbers as in Wireshark; times UTC)
+Generated with Scapy show2(); MAC addresses are the VirtualBox virtual NICs.
+
+==============================================================================
+Frame 1  2026-12-02 08:34:55.416778 UTC  - Handshake 1/3: SYN, curl 192.168.56.1:46139 -> .101:80
+==============================================================================
+###[ Ethernet ]###
+  dst       = 08:00:27:83:f3:ca
+  src       = 0a:00:27:00:00:32
+  type      = IPv4
+###[ IP ]###
+     version   = 4
+     ihl       = 5
+     tos       = 0x0
+     len       = 52
+     id        = 37357
+     flags     = DF
+     frag      = 0
+     ttl       = 128
+     proto     = tcp
+     chksum    = 0x771f
+     src       = 192.168.56.1
+     dst       = 192.168.56.101
+     \options   \
+###[ TCP ]###
+        sport     = 46139
+        dport     = http
+        seq       = 3168522827
+        ack       = 0
+        dataofs   = 8
+        reserved  = 0
+        flags     = S
+        window    = 64240
+        chksum    = 0x3eb5
+        urgptr    = 0
+        options   = [('MSS', 1460), ('NOP', None), ('WScale', 8), ('NOP', None), ('NOP', None), ('SAckOK', b'')]
+
+
+==============================================================================
+Frame 2  2026-12-02 08:34:55.417515 UTC  - Handshake 2/3: SYN/ACK
+==============================================================================
+###[ Ethernet ]###
+  dst       = 0a:00:27:00:00:32
+  src       = 08:00:27:83:f3:ca
+  type      = IPv4
+###[ IP ]###
+     version   = 4
+     ihl       = 5
+     tos       = 0x0
+     len       = 52
+     id        = 0
+     flags     = DF
+     frag      = 0
+     ttl       = 64
+     proto     = tcp
+     chksum    = 0x490d
+     src       = 192.168.56.101
+     dst       = 192.168.56.1
+     \options   \
+###[ TCP ]###
+        sport     = http
+        dport     = 46139
+        seq       = 1375665402
+        ack       = 3168522828
+        dataofs   = 8
+        reserved  = 0
+        flags     = SA
+        window    = 5840
+        chksum    = 0xd3ce
+        urgptr    = 0
+        options   = [('MSS', 1460), ('NOP', None), ('NOP', None), ('SAckOK', b''), ('NOP', None), ('WScale', 5)]
+
+
+==============================================================================
+Frame 3  2026-12-02 08:34:55.417718 UTC  - Handshake 3/3: ACK
+==============================================================================
+###[ Ethernet ]###
+  dst       = 08:00:27:83:f3:ca
+  src       = 0a:00:27:00:00:32
+  type      = IPv4
+###[ IP ]###
+     version   = 4
+     ihl       = 5
+     tos       = 0x0
+     len       = 40
+     id        = 37358
+     flags     = DF
+     frag      = 0
+     ttl       = 128
+     proto     = tcp
+     chksum    = 0x772a
+     src       = 192.168.56.1
+     dst       = 192.168.56.101
+     \options   \
+###[ TCP ]###
+        sport     = 46139
+        dport     = http
+        seq       = 3168522828
+        ack       = 1375665403
+        dataofs   = 5
+        reserved  = 0
+        flags     = A
+        window    = 8212
+        chksum    = 0xb5b
+        urgptr    = 0
+        options   = []
+
+
+==============================================================================
+Frame 21  2026-12-02 09:03:21.396902 UTC  - Scan probe: Nmap SYN, source port 48871 -> 80
+==============================================================================
+###[ Ethernet ]###
+  dst       = 08:00:27:83:f3:ca
+  src       = 0a:00:27:00:00:32
+  type      = IPv4
+###[ IP ]###
+     version   = 4
+     ihl       = 5
+     tos       = 0x0
+     len       = 44
+     id        = 26301
+     flags     = 
+     frag      = 0
+     ttl       = 57
+     proto     = tcp
+     chksum    = 0x2958
+     src       = 192.168.56.1
+     dst       = 192.168.56.101
+     \options   \
+###[ TCP ]###
+        sport     = 48871
+        dport     = http
+        seq       = 2206342992
+        ack       = 0
+        dataofs   = 6
+        reserved  = 0
+        flags     = S
+        window    = 1024
+        chksum    = 0x4065
+        urgptr    = 0
+        options   = [('MSS', 1460)]
+
+
+==============================================================================
+Frame 27  2026-12-02 09:03:21.397543 UTC  - Scan reply: SYN/ACK from open port
+==============================================================================
+###[ Ethernet ]###
+  dst       = 0a:00:27:00:00:32
+  src       = 08:00:27:83:f3:ca
+  type      = IPv4
+###[ IP ]###
+     version   = 4
+     ihl       = 5
+     tos       = 0x0
+     len       = 44
+     id        = 0
+     flags     = DF
+     frag      = 0
+     ttl       = 64
+     proto     = tcp
+     chksum    = 0x4915
+     src       = 192.168.56.101
+     dst       = 192.168.56.1
+     \options   \
+###[ TCP ]###
+        sport     = http
+        dport     = 48871
+        seq       = 861099617
+        ack       = 2206342993
+        dataofs   = 6
+        reserved  = 0
+        flags     = SA
+        window    = 5840
+        chksum    = 0xa3cf
+        urgptr    = 0
+        options   = [('MSS', 1460)]
+
+
+==============================================================================
+Frame 28  2026-12-02 09:03:21.397640 UTC  - Half-open: scanner RST to the open port
+==============================================================================
+###[ Ethernet ]###
+  dst       = 08:00:27:83:f3:ca
+  src       = 0a:00:27:00:00:32
+  type      = IPv4
+###[ IP ]###
+     version   = 4
+     ihl       = 5
+     tos       = 0x0
+     len       = 40
+     id        = 37362
+     flags     = DF
+     frag      = 0
+     ttl       = 128
+     proto     = tcp
+     chksum    = 0x7726
+     src       = 192.168.56.1
+     dst       = 192.168.56.101
+     \options   \
+###[ TCP ]###
+        sport     = 48871
+        dport     = http
+        seq       = 2206342993
+        ack       = 2206342993
+        dataofs   = 5
+        reserved  = 0
+        flags     = R
+        window    = 0
+        chksum    = 0xb94a
+        urgptr    = 0
+        options   = []
+
+
+==============================================================================
+Frame 42  2026-12-02 09:03:21.399171 UTC  - Scan reply: RST/ACK from closed port 62
+==============================================================================
+###[ Ethernet ]###
+  dst       = 0a:00:27:00:00:32
+  src       = 08:00:27:83:f3:ca
+  type      = IPv4
+###[ IP ]###
+     version   = 4
+     ihl       = 5
+     tos       = 0x0
+     len       = 40
+     id        = 0
+     flags     = DF
+     frag      = 0
+     ttl       = 64
+     proto     = tcp
+     chksum    = 0x4919
+     src       = 192.168.56.101
+     dst       = 192.168.56.1
+     \options   \
+###[ TCP ]###
+        sport     = 62
+        dport     = 48871
+        seq       = 0
+        ack       = 2206342993
+        dataofs   = 5
+        reserved  = 0
+        flags     = RA
+        window    = 0
+        chksum    = 0x5c20
+        urgptr    = 0
+        options   = []
+
+
+
+
+Project 07 - DNS excerpt from pcap/p07-dns-share.pcap (times UTC)
+
+==============================================================================
+Frame 5  2026-12-02 17:25:15.478706 UTC  - DNS query: A localhost, id 0x0002
+==============================================================================
+###[ Ethernet ]###
+  dst       = 08:00:27:83:f3:ca
+  src       = 0a:00:27:00:00:32
+  type      = IPv4
+###[ IP ]###
+     version   = 4
+     ihl       = 5
+     tos       = 0x0
+     len       = 55
+     id        = 37380
+     flags     = 
+     frag      = 0
+     ttl       = 128
+     proto     = udp
+     chksum    = 0xb6fa
+     src       = 192.168.56.1
+     dst       = 192.168.56.101
+     \options   \
+###[ UDP ]###
+        sport     = 55633
+        dport     = domain
+        len       = 35
+        chksum    = 0x7b47
+###[ DNS ]###
+           id        = 2
+           qr        = 0
+           opcode    = QUERY
+           aa        = 0
+           tc        = 0
+           rd        = 1
+           ra        = 0
+           z         = 0
+           ad        = 0
+           cd        = 0
+           rcode     = ok
+           qdcount   = 1
+           ancount   = 0
+           nscount   = 0
+           arcount   = 0
+           \qd        \
+            |###[ DNS Question Record ]###
+            |  qname     = b'localhost.'
+            |  qtype     = A
+            |  unicastresponse= 0
+            |  qclass    = IN
+           \an        \
+           \ns        \
+           \ar        \
+
+
+==============================================================================
+Frame 6  2026-12-02 17:25:15.481252 UTC  - DNS response: A localhost = 127.0.0.1, AA set
+==============================================================================
+###[ Ethernet ]###
+  dst       = 0a:00:27:00:00:32
+  src       = 08:00:27:83:f3:ca
+  type      = IPv4
+###[ IP ]###
+     version   = 4
+     ihl       = 5
+     tos       = 0x0
+     len       = 113
+     id        = 0
+     flags     = DF
+     frag      = 0
+     ttl       = 64
+     proto     = udp
+     chksum    = 0x48c5
+     src       = 192.168.56.101
+     dst       = 192.168.56.1
+     \options   \
+###[ UDP ]###
+        sport     = domain
+        dport     = 55633
+        len       = 93
+        chksum    = 0xed20
+###[ DNS ]###
+           id        = 2
+           qr        = 1
+           opcode    = QUERY
+           aa        = 1
+           tc        = 0
+           rd        = 1
+           ra        = 1
+           z         = 0
+           ad        = 0
+           cd        = 0
+           rcode     = ok
+           qdcount   = 1
+           ancount   = 1
+           nscount   = 1
+           arcount   = 1
+           \qd        \
+            |###[ DNS Question Record ]###
+            |  qname     = b'localhost.'
+            |  qtype     = A
+            |  unicastresponse= 0
+            |  qclass    = IN
+           \an        \
+            |###[ DNS Resource Record ]###
+            |  rrname    = b'localhost.'
+            |  type      = A
+            |  cacheflush= 0
+            |  rclass    = IN
+            |  ttl       = 604800
+            |  rdlen     = None
+            |  rdata     = 127.0.0.1
+           \ns        \
+            |###[ DNS Resource Record ]###
+            |  rrname    = b'localhost.'
+            |  type      = NS
+            |  cacheflush= 0
+            |  rclass    = IN
+            |  ttl       = 604800
+            |  rdlen     = None
+            |  rdata     = b'localhost.'
+           \ar        \
+            |###[ DNS Resource Record ]###
+            |  rrname    = b'localhost.'
+            |  type      = AAAA
+            |  cacheflush= 0
+            |  rclass    = IN
+            |  ttl       = 604800
+            |  rdlen     = None
+            |  rdata     = ::1
+
+

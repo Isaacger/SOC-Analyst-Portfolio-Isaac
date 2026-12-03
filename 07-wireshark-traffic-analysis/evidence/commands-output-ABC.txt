@@ -1,0 +1,69 @@
+﻿**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261202114442
+Nombre de usuario:  XXXXXXXX
+Usuario RunAs: XXXXXXXX
+Nombre de la configuración: 
+Máquina:  XXXXXXXX (Microsoft Windows NT 10.0.19045.0)
+Aplicación host: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Id. de proceso: 17416
+PSVersion: 5.1.19041.6456
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.6456
+BuildVersion: 10.0.19041.6456
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+La transcripción ha comenzado. El archivo de salida es C:\LabEvidence\07-wireshark-traffic-analysis\evidence\commands-output-ABC.txt
+PS C:\WINDOWS\system32> Get-Date -Format "HH:mm:ss"; curl.exe -s -o NUL -w "%{http_code}`n" http://192.168.56.101/
+11:44:57
+200
+PS C:\WINDOWS\system32> Get-Date -Format "HH:mm:ss"; Resolve-DnsName localhost -Server 192.168.56.101 -Type A
+11:45:13
+
+Name                                           Type   TTL   Section    IPAddress
+----                                           ----   ---   -------    ---------
+localhost                                      A      1200  Question   127.0.0.1
+
+
+PS C:\WINDOWS\system32> Get-Date -Format "HH:mm:ss"; nmap -n -sS -p 1-100 192.168.56.101
+11:45:23
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-02 11:45 +0200
+Nmap scan report for 192.168.56.101
+Host is up (0.0010s latency).
+Not shown: 94 closed tcp ports (reset)
+PORT   STATE SERVICE
+21/tcp open  ftp
+22/tcp open  ssh
+23/tcp open  telnet
+25/tcp open  smtp
+53/tcp open  domain
+80/tcp open  http
+MAC Address: 08:00:27:83:F3:CA (Oracle VirtualBox virtual NIC)
+
+Nmap done: 1 IP address (1 host up) scanned in 0.61 seconds
+PS C:\WINDOWS\system32> Stop-TranscriptStop-Transcript
+Stop-TranscriptStop-Transcript : El término 'Stop-TranscriptStop-Transcript' no se reconoce como nombre de un cmdlet, 
+función, archivo de script o programa ejecutable. Compruebe si escribió correctamente el nombre o, si incluyó una ruta 
+de acceso, compruebe que dicha ruta es correcta e inténtelo de nuevo.
+En línea: 1 Carácter: 1
++ Stop-TranscriptStop-Transcript
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Stop-TranscriptStop-Transcript:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+Stop-TranscriptStop-Transcript : El término 'Stop-TranscriptStop-Transcript' no se reconoce como nombre de un cmdlet, función, archivo de script o
+programa ejecutable. Compruebe si escribió correctamente el nombre o, si incluyó una ruta de acceso, compruebe que dicha ruta es correcta e inténtelo
+de nuevo.
+En línea: 1 Carácter: 1
++ Stop-TranscriptStop-Transcript
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Stop-TranscriptStop-Transcript:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\WINDOWS\system32> stop-transcript
+**********************
+Fin de la transcripción de Windows PowerShell
+Hora de finalización: 20261202114625
+**********************
