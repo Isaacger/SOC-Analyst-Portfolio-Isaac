@@ -32,7 +32,7 @@ Every project includes the commands I ran, the evidence I collected, **what the 
 | 04 | [Windows Security Investigation with Splunk](04-splunk-investigation/) | 7 SPL hunting searches, a scheduled failed-logon alert validated with a controlled test, dashboard | Splunk SPL · Sysmon | ✅ Complete |
 | 05 | [Sentinel Azure SOC Investigation](05-sentinel-azure-soc-investigation/) | Azure telemetry pipeline, KQL hunting, brute-force and persistence detections tested and tuned | Microsoft Sentinel · KQL · Azure | ✅ Complete |
 | 06 | [Network Reconnaissance and Defensive Visibility](06-network-reconnaissance/) | Scoped Nmap recon of an isolated lab, then traced every scan's footprint in Sysmon and `auth.log` | Nmap · VirtualBox · Sysmon | ✅ Complete |
-| 07 | Wireshark Traffic Investigation | DNS, TCP and HTTP analysis | Wireshark | 🚧 Coming soon |
+| 07 | [Wireshark Traffic Analysis](07-wireshark-traffic-analysis/)| DNS, TCP and HTTP analysis | Wireshark | ✅ Complete |
 | 08 | Brute Force Detection Engineering | Failed-logon detections in SPL and KQL, threshold tuning | Splunk · Sentinel | 🚧 Coming soon |
 | 09 | Phishing Investigation | Headers, URLs, IOCs, verdict | Email analysis | 🚧 Coming soon |
 | 10 | Malware Static Analysis | Hashes, strings, imports (safe samples only) | Static analysis tools | 🚧 Coming soon |
