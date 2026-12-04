@@ -1,8 +1,22 @@
-# Project 07: Wireshark Traffic Investigation
+[← Project 07](README.md) · [Report](report.md) · [Filters](filters.txt) · [Evidence index](appendix.md) · [Portfolio](../README.md)
 
-**Attempt 1** · Capture date 2026-12-02 · All packet times in UTC (Wireshark display set to UTC). Local time on the host is UTC+2; local times are given in brackets where they come from PowerShell.
+# Project 07 — Wireshark Traffic Investigation
 
-Labels: **[Observed]** read directly from a packet, screenshot or output · **[Interpretation]** my reading of what was observed · **[Confirmed]** a check that settles it.
+| | |
+|---|---|
+| Status | Complete · **passed (82), on time** |
+| Work sessions | **Wed 2026-12-02**: lab capture (HTTP, scan), analysis, DNS re-capture with `nslookup`, HTTPS capture of example.com, Sysmon correlation, write-up |
+| Report date | 2026-12-02 |
+| Author | Isaac De Arco |
+| GitHub folder | `07-wireshark-traffic-analysis/` |
+| Time zone | Packet times are **UTC** (Wireshark display set to UTC). PowerShell times are local, **UTC+2**, and are marked "local" |
+
+Conclusion labels used in this report:
+**[Observed]** read directly from a packet, screenshot or output · **[Interpretation]** my reading of what was observed · **[Confirmed]** a check that settles it.
+
+Evidence IDs (`E01`–`E19`, `P01`–`P02`, `R01`–`R04`, `T01`) are listed in [appendix.md](appendix.md).
+
+---
 
 ## 1. Overview
 
@@ -22,7 +36,7 @@ I captured lab traffic between the Windows host (192.168.56.1) and Metasploitabl
 | Target | Metasploitable2, 192.168.56.101 (MAC 08:00:27:83:F3:CA, Oracle VirtualBox NIC) |
 | Tools | Wireshark with Npcap (installed with Nmap), Nmap 7.993, curl 8.13.0, Sysmon v15.22 (config from Project 03) |
 | Time | Wireshark: View → Time Display Format → UTC Date and Time of Day |
-| Capture options | Only the host-only interface, capture filter `host 192.168.56.101` (Figure 1) |
+| Capture options | Only the host-only interface, capture filter `host 192.168.56.101` (E01) |
 
 [Observed] Lab capture: 229 packets, 2026-12-02 08:34:55.417 to 09:03:58.098 UTC.
 
@@ -39,20 +53,20 @@ IPv4 conversations (`evidence/conversations.csv`) and endpoints (`evidence/endpo
 
 Commands (full list in `commands/capture-actions.ps1`), each preceded by `Get-Date` so the output carries its own time:
 
-```
+```powershell
 Get-Date -Format "HH:mm:ss"; curl.exe -s -o NUL -w "%{http_code}`n" http://192.168.56.101/
 Get-Date -Format "HH:mm:ss"; Resolve-DnsName localhost -Server 192.168.56.101 -Type A
 Get-Date -Format "HH:mm:ss"; nmap -n -sS -p 1-100 192.168.56.101
 ```
 
-Timing log (`evidence/timing-log.txt` and Figures 2–4):
+Timing log (`evidence/timing-log.txt` and E02–E04):
 
 | Step | Local (UTC+2) | UTC | Result |
 | --- | --- | --- | --- |
-| A: curl HTTP | 10:34:55 | 08:34:55 | `200` (Figure 2) |
-| B: DNS localhost | 10:52:33 | 08:52:33 | `localhost A 1200 Question 127.0.0.1` (Figure 3) |
+| A: curl HTTP | 10:34:55 | 08:34:55 | `200` (E02) |
+| B: DNS localhost | 10:52:33 | 08:52:33 | `localhost A 1200 Question 127.0.0.1` (E03) |
 | Prediction before C | | | **6 SYN/ACKs**, the open ports in 1–100 from Project 06 (`02-tcp-all.nmap`): 21, 22, 23, 25, 53, 80 |
-| C: Nmap SYN scan | 11:03:19 | 09:03:19 | 6 open, 94 closed (reset), 1.03 s (Figure 4) |
+| C: Nmap SYN scan | 11:03:19 | 09:03:19 | 6 open, 94 closed (reset), 1.03 s (E04) |
 
 `evidence/commands-output-ABC.txt` is a PowerShell transcript of a second run of A, B and C at 11:44–11:46 local, after the capture had stopped. It shows the same results (200; the same DNS output; the same 6 open ports) but its packets are not in the capture. The usernames in it are masked.
 
@@ -72,29 +86,29 @@ Filter `tcp.port == 80` (stream 0, curl source port 46139). Relative sequence an
 | 8 | 08:34:55.442649 | .101 → .1 | FIN, ACK | 1068 | 80 | 0 |
 | 9 | 08:34:55.442808 | .1 → .101 | ACK | 80 | 1069 | 0 |
 
-[Observed] Raw initial sequence numbers: client **3168522827** (packet 1, Figure 5), server **1375665402** (packet 2, Figure 6). Packet 2's raw acknowledgment is 3168522828, the client's ISN + 1. Wireshark's initial round-trip time is 0.94 ms (Figure 7).
+[Observed] Raw initial sequence numbers: client **3168522827** (packet 1, E05), server **1375665402** (packet 2, E06). Packet 2's raw acknowledgment is 3168522828, the client's ISN + 1. Wireshark's initial round-trip time is 0.94 ms (E07).
 
 **Why is the ACK in packet 2 equal to 1, not 0?** Wireshark shows sequence numbers relative to each side's random starting number (ISN). A SYN carries no data but counts as one byte of sequence space, so the server acknowledges ISN + 1: "I received your SYN; the next byte I expect is number 1". In raw numbers that is 3168522827 + 1 = 3168522828. [Confirmed in packet 2]
 
 **Packet 5's ACK = packet 4's seq + its length (1 + 78 = 79). What does it mean?** The server has received every byte of the request up to byte 78 and expects byte 79 next. It acknowledges the 78-byte GET before it sends the 1,067-byte response in packet 6, which arrives about 20 ms later.
 
-**Server header.** [Observed] The response (Figure 8, Follow TCP Stream) reads `Server: Apache/2.2.8 (Ubuntu) DAV/2` and `X-Powered-By: PHP/5.2.4-2ubuntu5.10`. [Confirmed] Project 06's version scan (`scans/p06/03-versions.nmap`, 30 Nov) reports `80/tcp open http Apache httpd 2.2.8 ((Ubuntu) DAV/2)`: the banner on the wire and Nmap's version detection agree exactly. [Observed] The server's `Date:` header says 30 Nov 2026 17:18:45 GMT, about 1.6 days behind the capture time, so the VM's clock is wrong. This matches Project 06, where the VM clock was seen falling behind after the VM was paused or restored from a snapshot. The packet timestamps (taken by the host) are used for the timeline, not the server's own clock.
+**Server header.** [Observed] The response (E08, Follow TCP Stream) reads `Server: Apache/2.2.8 (Ubuntu) DAV/2` and `X-Powered-By: PHP/5.2.4-2ubuntu5.10`. [Confirmed] Project 06's version scan (`scans/p06/03-versions.nmap`, 30 Nov) reports `80/tcp open http Apache httpd 2.2.8 ((Ubuntu) DAV/2)`: the banner on the wire and Nmap's version detection agree exactly. [Observed] The server's `Date:` header says 30 Nov 2026 17:18:45 GMT, about 1.6 days behind the capture time, so the VM's clock is wrong. This matches Project 06, where the VM clock was seen falling behind after the VM was paused or restored from a snapshot. The packet timestamps (taken by the host) are used for the timeline, not the server's own clock.
 
-**What an observer reads in HTTP.** [Observed] Everything: method and path (`GET /`), `Host: 192.168.56.101`, `User-Agent: curl/8.13.0`, and the full HTML of the page, including the default login hint `msfadmin/msfadmin` shown on the Metasploitable2 home page (Figures 7 and 8).
+**What an observer reads in HTTP.** [Observed] Everything: method and path (`GET /`), `Host: 192.168.56.101`, `User-Agent: curl/8.13.0`, and the full HTML of the page, including the default login hint `msfadmin/msfadmin` shown on the Metasploitable2 home page (E07 and E08).
 
 ## 6. DNS
 
-**The planned query never left the host.** [Observed] Command B ran at 10:52:33 local (08:52:33 UTC), inside the capture window (08:34:55–09:03:58 UTC), yet the lab capture contains **0 DNS packets**: no UDP or TCP port 53 at all. The PowerShell output lists the record under `Section: Question` with TTL 1200 (Figure 3), not under `Answer`. [Interpretation] Windows' DNS client resolves the name `localhost` itself and does not send it to a server, even when `-Server` is given. The empty capture is a real finding with a proven cause, not a capture fault: the same capture recorded the HTTP session and the scan.
+**The planned query never left the host.** [Observed] Command B ran at 10:52:33 local (08:52:33 UTC), inside the capture window (08:34:55–09:03:58 UTC), yet the lab capture contains **0 DNS packets**: no UDP or TCP port 53 at all. The PowerShell output lists the record under `Section: Question` with TTL 1200 (E03), not under `Answer`. [Interpretation] Windows' DNS client resolves the name `localhost` itself and does not send it to a server, even when `-Server` is given. The empty capture is a real finding with a proven cause, not a capture fault: the same capture recorded the HTTP session and the scan.
 
 **Corrected capture.** `nslookup` uses its own resolver and always sends the query to the server named on the command line:
 
-```
+```powershell
 Get-Date -Format "HH:mm:ss"; nslookup localhost 192.168.56.101
 ```
 
 **Why does this query stay inside the lab when Nmap's lookups in Project 06 didn't?** [Observed in Project 06, finding F7] Without `-n`, Nmap made reverse-DNS lookups through the Windows system resolver, and Sysmon recorded them as UDP `172.20.10.2 → 172.20.10.1:53`: the phone hotspot, outside the lab. [Interpretation] A DNS query goes to whichever server the client asks. `nslookup localhost 192.168.56.101` names the lab server explicitly, so the query is sent only to .101. The Project 07 scan used `-n`, so Nmap made no lookups at all. [Observed] The lab capture has no DNS packets during the scan, and Sysmon has no Event 3 for `nmap.exe` (section 9).
 
-**Lab DNS pair.** [Observed] The query ran at 19:25:15 local (17:25:15 UTC) with capture filter `host 192.168.56.101` (`pcap/p07-dns-share.pcap`, Figure 17). The capture holds three query/response pairs between 192.168.56.1 and 192.168.56.101:53/UDP:
+**Lab DNS pair.** [Observed] The query ran at 19:25:15 local (17:25:15 UTC) with capture filter `host 192.168.56.101` (`pcap/p07-dns-share.pcap`, E17). The capture holds three query/response pairs between 192.168.56.1 and 192.168.56.101:53/UDP:
 
 | Frames | Query | Response |
 | --- | --- | --- |
@@ -102,7 +116,7 @@ Get-Date -Format "HH:mm:ss"; nslookup localhost 192.168.56.101
 | 5–6 | A `localhost` (id 0x0002) | `127.0.0.1`, authoritative |
 | 7–8 | AAAA `localhost` (id 0x0003) | `::1`, authoritative |
 
-[Interpretation] `nslookup` first asks the server for its own name with a reverse lookup. The server has no reverse record for .101 and answers SERVFAIL, which is why the output says `Servidor: UnKnown` (Figure 17). It then asks for both the IPv4 (A) and IPv6 (AAAA) address of `localhost`.
+[Interpretation] `nslookup` first asks the server for its own name with a reverse lookup. The server has no reverse record for .101 and answers SERVFAIL, which is why the output says `Servidor: UnKnown` (E17). It then asks for both the IPv4 (A) and IPv6 (AAAA) address of `localhost`.
 
 The A pair, frames 5 and 6:
 
@@ -121,7 +135,7 @@ The A pair, frames 5 and 6:
 
 **What does the AA flag tell you?** [Observed] AA = 1 on both `localhost` answers, and AA = 0 on the SERVFAIL. [Interpretation] The BIND server on Metasploitable2 (ISC BIND 9.4.2 in Project 06's version scan) holds a `localhost` zone of its own and answers from it as the authority, not from cache. RA = 1 means it also offers recursion to any client that asks: an open resolver, which is acceptable in an isolated lab but a finding on a real network.
 
-[Confirmed] The real server answers with TTL 604800. The earlier `Resolve-DnsName` output showed TTL 1200 under `Section: Question` (Figure 3), so that answer did not come from .101: Windows answered `localhost` itself.
+[Confirmed] The real server answers with TTL 604800. The earlier `Resolve-DnsName` output showed TTL 1200 under `Section: Question` (E03), so that answer did not come from .101: Windows answered `localhost` itself.
 
 
 ## 7. HTTP vs HTTPS
@@ -130,14 +144,14 @@ The A pair, frames 5 and 6:
 | --- | --- | --- |
 | Destination IP and port | Visible | Visible |
 | Server name | `Host:` header, visible | SNI `example.com` in the ClientHello, visible in plain text |
-| Path, headers, User-Agent | Visible (Figure 7) | Encrypted |
-| Page content | Visible (Figure 8) | Encrypted (`tls.app_data` shows only "Application Data") |
-| Server certificate | n/a | Visible with TLS 1.2 (Figure 14); encrypted with TLS 1.3 |
+| Path, headers, User-Agent | Visible (E07) | Encrypted |
+| Page content | Visible (E08) | Encrypted (`tls.app_data` shows only "Application Data") |
+| Server certificate | n/a | Visible with TLS 1.2 (E14); encrypted with TLS 1.3 |
 
 [Observed] The HTTPS capture `p07-https.pcapng` was taken on the internet-facing interface while running `curl.exe -4 https://example.com`. The example.com connection is TCP stream 52: 192.168.1.102:51199 → 104.20.23.154:443.
 
-- **ClientHello** (frame 11081, `tls.handshake.extensions_server_name == "example.com"`, Figure 13): `Extension: server_name ... name=example.com` in clear text. The client offers version TLS 1.2 (0x0303) with 21 cipher suites, and the extensions are server_name, status_request (OCSP), supported_groups, ec_point_formats, signature_algorithms, session_ticket, ALPN, extended_master_secret and renegotiation_info. There is **no** `supported_versions` extension, so the client did not offer TLS 1.3.
-- **Certificate** (frame 11089, `tcp.stream == 52 && tls.handshake.type == 11`, Figure 14): a readable `TLSv1.2 Record Layer: Handshake Protocol: Certificate` of 3,672 bytes, reassembled from 3 TCP segments. It is followed by a readable `Certificate Status` message carrying an OCSP response with `responseStatus: successful`.
+- **ClientHello** (frame 11081, `tls.handshake.extensions_server_name == "example.com"`, E13): `Extension: server_name ... name=example.com` in clear text. The client offers version TLS 1.2 (0x0303) with 21 cipher suites, and the extensions are server_name, status_request (OCSP), supported_groups, ec_point_formats, signature_algorithms, session_ticket, ALPN, extended_master_secret and renegotiation_info. There is **no** `supported_versions` extension, so the client did not offer TLS 1.3.
+- **Certificate** (frame 11089, `tcp.stream == 52 && tls.handshake.type == 11`, E14): a readable `TLSv1.2 Record Layer: Handshake Protocol: Certificate` of 3,672 bytes, reassembled from 3 TCP segments. It is followed by a readable `Certificate Status` message carrying an OCSP response with `responseStatus: successful`.
 
 [Confirmed] TLS 1.2 was negotiated. A readable Certificate message is only possible in TLS 1.2, because TLS 1.3 encrypts it, and the client never offered 1.3. [Observed] After the handshake, `tls.app_data` shows only "Application Data": the HTTP request and the page are encrypted.
 
@@ -147,7 +161,7 @@ The A pair, frames 5 and 6:
 
 ## 8. The scan on the wire
 
-All counts from `p07-lab.pcapng` (`Displayed: N` in Wireshark; Figures 9–12).
+All counts from `p07-lab.pcapng` (`Displayed: N` in Wireshark; E09–E12).
 
 | Filter | Meaning | Count |
 | --- | --- | --- |
@@ -181,13 +195,13 @@ Sysmon v15.22 with the Project 03 configuration was running during the capture. 
 
 | Activity | Wireshark (UTC, source port) | Sysmon | Match? |
 | --- | --- | --- | --- |
-| A: curl → .101:80 | SYN 08:34:55.417, source port 46139; GET + 200 | Event 1: `curl.exe`, UtcTime **08:34:55.277**, command line `... http://192.168.56.101/` (Figure 18). Event 3: none for port 46139 | Partial: process, command line and time match (process start 140 ms before the SYN); no network event |
+| A: curl → .101:80 | SYN 08:34:55.417, source port 46139; GET + 200 | Event 1: `curl.exe`, UtcTime **08:34:55.277**, command line `... http://192.168.56.101/` (E18). Event 3: none for port 46139 | Partial: process, command line and time match (process start 140 ms before the SYN); no network event |
 | B: DNS localhost | `Resolve-DnsName`: no packet. `nslookup`: 6 DNS packets at 17:25:15 UTC (section 6) | Event 22: none for `localhost` | Consistent: the first query was never sent |
 | C: SYN scan | 100 SYNs, 6 SYN/ACK, 94 RST, source port 48871 | Event 3: none for `nmap.exe` | Expected: raw packets create no socket |
 
-**A. curl.** [Observed] Sysmon Event 1 shows `C:\Windows\System32\curl.exe` starting at 08:34:55.277 UTC with the same command line as command A (Figure 18). Wireshark's SYN from port 46139 follows 140 ms later, at 08:34:55.417. [Observed] The Event 3 query filtered on `curl.exe`/`nmap.exe` and destination 192.168.56.101 returned nothing (Figure 15). [Observed] Sysmon was running and logging at that moment: it recorded the curl process itself (Event 1). [Interpretation] The Project 03 configuration uses `include` rules for NetworkConnect (selected programs, paths and ports), and `C:\Windows\System32\curl.exe` on port 80 matches none of them, so its connection is not logged. The config excerpt could not be captured: `Sysmon64.exe -c | Select-String` returned nothing (Figure 19), so this rests on my review of the configuration during the lab. The strongest proof, the same source port in both sources, is therefore not available. Time plus command line is a partial correlation.
+**A. curl.** [Observed] Sysmon Event 1 shows `C:\Windows\System32\curl.exe` starting at 08:34:55.277 UTC with the same command line as command A (E18). Wireshark's SYN from port 46139 follows 140 ms later, at 08:34:55.417. [Observed] The Event 3 query filtered on `curl.exe`/`nmap.exe` and destination 192.168.56.101 returned nothing (E15). [Observed] Sysmon was running and logging at that moment: it recorded the curl process itself (Event 1). [Interpretation] The Project 03 configuration uses `include` rules for NetworkConnect (selected programs, paths and ports), and `C:\Windows\System32\curl.exe` on port 80 matches none of them, so its connection is not logged. The config excerpt could not be captured: `Sysmon64.exe -c | Select-String` returned nothing (E19), so this rests on my review of the configuration during the lab. The strongest proof, the same source port in both sources, is therefore not available. Time plus command line is a partial correlation.
 
-**B. DNS.** [Observed] The Event 22 query for `localhost` returned nothing (Figure 16). [Confirmed] The `Resolve-DnsName` query never left the host (section 6), so there was nothing to see on the wire either. [Interpretation] Sysmon Event 22 comes from the Windows DNS client; my review of the configuration also found `localhost` excluded in its DnsQuery rules (not shown, Figure 19). `nslookup` uses its own resolver, so it is not expected in Event 22 at all.
+**B. DNS.** [Observed] The Event 22 query for `localhost` returned nothing (E16). [Confirmed] The `Resolve-DnsName` query never left the host (section 6), so there was nothing to see on the wire either. [Interpretation] Sysmon Event 22 comes from the Windows DNS client; my review of the configuration also found `localhost` excluded in its DnsQuery rules (not shown, E19). `nslookup` uses its own resolver, so it is not expected in Event 22 at all.
 
 **C. Scan.** [Observed] No Event 3 for `nmap.exe`. [Confirmed] The same configuration does log `nmap.exe`: in Project 06 it recorded Nmap's UDP DNS lookups and its connect-scan TCP connection (Project 06, E08). [Interpretation] Sysmon Event 3 is generated when Windows opens a TCP connection. A SYN scan sends hand-made packets through Npcap and never asks Windows for a connection, so there is nothing for Sysmon to report, and Windows itself resets the half-open connections (section 8). This answers my Project 06 defence question: a SYN scan is visible on the network, not in the endpoint's connection log. [Confirmed] Project 06 ran both on the same host and Sysmon config: the SYN scan (02) left no TCP Event 3, while the connect scan (05, `-sT`) produced `TCP 192.168.56.1:40930 → 192.168.56.101:21` at 16:21:38 on 27 Nov (Project 06, E08). The difference is the scan method, not missing telemetry.
 
@@ -205,8 +219,8 @@ Other signals in this capture: plain-text HTTP exposing credentials hints and se
 - **DNS on the wire.** The original `Resolve-DnsName localhost` produced no packet; the cause is proven in section 6 and the query was repeated with `nslookup` in a second capture. The DNS fields come from that capture and the packet excerpt; there is no Wireshark screenshot of the expanded response.
 - **HTTPS capture filter.** The hostname filter `host example.com` did not validate in the capture options, so the HTTPS capture used `tcp port 443` and the example.com connection was isolated afterwards by its SNI and TCP stream (52). The ServerHello is not shown; the TLS version is settled by the ClientHello and the readable Certificate message.
 - **No source-port correlation for curl.** Sysmon's NetworkConnect `include` rules do not cover `curl.exe` on port 80. Adding a rule for it, or for destination 192.168.56.101, would allow the exact match.
-- **Sysmon config not shown.** `Sysmon64.exe -c | Select-String` printed nothing (Figure 19); the include/exclude rules are cited from my review during the lab. Writing the output to a file first (`Sysmon64.exe -c > sysmon-config.txt`) is the fix.
-- **Transcript timing.** `commands-output-ABC.txt` is a re-run after the capture; the captured run is documented by the screenshots in Figures 2–4.
+- **Sysmon config not shown.** `Sysmon64.exe -c | Select-String` printed nothing (E19); the include/exclude rules are cited from my review during the lab. Writing the output to a file first (`Sysmon64.exe -c > sysmon-config.txt`) is the fix.
+- **Transcript timing.** `commands-output-ABC.txt` is a re-run after the capture; the captured run is documented by the screenshots in E02–E04.
 - **Project 06 comparison.** Open ports, the Apache version, the connect-scan Event 3 and the DNS leak are taken from my Project 06 package (scan files `02-tcp-all.nmap`, `03-versions.nmap`; evidence E08); they are cited, not repeated here.
 
 ## 12. Lessons and interview summary
@@ -226,7 +240,7 @@ I captured traffic on the lab network interface using a capture filter to isolat
 
 Every filter used, with one line explaining it (also in `filters.txt`):
 
-```
+```text
 # Project 07 - Wireshark filters used (one line each: filter  # what it shows)
 
 # Capture filter (set before capturing, BPF syntax)
@@ -267,7 +281,7 @@ tls.app_data                                          # encrypted application da
 
 From `evidence/packets-excerpt.txt` (frames 1–3 handshake, 21 Nmap probe, 27 SYN/ACK, 28 scanner RST, 42 closed-port RST). Short form:
 
-```
+```text
 Frame 1   08:34:55.416778  192.168.56.1:46139 > 192.168.56.101:80   [S]   seq=3168522827 win=64240 ttl=128 DF  MSS1460,NOP,WS8,NOP,NOP,SACK
 Frame 2   08:34:55.417515  192.168.56.101:80 > 192.168.56.1:46139   [SA]  seq=1375665402 ack=3168522828 win=5840 ttl=64 DF
 Frame 3   08:34:55.417718  192.168.56.1:46139 > 192.168.56.101:80   [A]   seq=3168522828 ack=1375665403
@@ -283,4 +297,8 @@ Frame 6   17:25:15.481252  192.168.56.101:53 > 192.168.56.1:55633   DNS id=0x000
 
 ## Appendix C: Sysmon output
 
-See Figures 15, 16, 18 and 19, and section 9.
+See E15, E16, E18 and E19, and section 9.
+
+## Appendix D: Evidence index
+
+All screenshots, captures and exports with their IDs, times and masking: [appendix.md](appendix.md).

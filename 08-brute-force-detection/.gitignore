@@ -1,0 +1,18 @@
+# Unmasked originals are kept privately and never committed
+private-originals/
+
+# Raw captures and exports that may contain unmasked data
+*.evtx
+*.pcapng
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Never commit secrets
+*.env
+.env*
+*.pem
+*.key
+*.pfx
