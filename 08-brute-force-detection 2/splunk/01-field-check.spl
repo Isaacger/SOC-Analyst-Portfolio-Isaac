@@ -1,0 +1,7 @@
+// Step 2 - field check on one known 4625 event (run BEFORE any detection)
+// Fields as validated in Project 04: Nombre_de_cuenta (multivalue: first = subject, last = target),
+// 'Tipo de inicio de sesión' and 'Dirección de red de origen' contain spaces, so they are copied with eval first.
+// Every column must have a value. If one is empty, open the raw event and copy the exact field name.
+index=main sourcetype="WinEventLog:Security" EventCode=4625 | head 1
+| eval target=mvindex(Nombre_de_cuenta,-1), logon_type='Tipo de inicio de sesión', source_ip='Dirección de red de origen'
+| table _time target Nombre_de_cuenta logon_type Subestado source_ip

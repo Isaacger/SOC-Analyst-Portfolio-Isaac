@@ -1,0 +1,10 @@
+// Detection A as a scheduled analytics rule (Sentinel).
+// Rule settings: run every 5 minutes, look up data from the last 10 minutes, alert when results > 0.
+// No bin(): each run counts the whole 10-minute lookback; consecutive runs overlap by 5 minutes,
+// so a burst of 5 lasting up to 5 minutes always falls inside one run's window (sliding window with a 5-minute step).
+SecurityEvent
+| where EventID == 4625
+| summarize failures = count(), substatus = make_set(SubStatus), logontype = make_set(LogonType),
+            firstFail = min(TimeGenerated), lastFail = max(TimeGenerated)
+          by TargetUserName, IpAddress
+| where failures >= 5

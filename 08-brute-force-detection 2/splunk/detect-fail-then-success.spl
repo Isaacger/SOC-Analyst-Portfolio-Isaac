@@ -1,0 +1,7 @@
+// Detection B - failures followed by a success for the same account within 15 minutes
+index=main sourcetype="WinEventLog:Security" (EventCode=4625 OR EventCode=4624) earliest=-4h
+| eval target=mvindex(Nombre_de_cuenta,-1), logon_type='Tipo de inicio de sesión'
+| sort 0 _time
+| streamstats time_window=15m count(eval(EventCode=4625)) AS recent_fails BY target
+| where EventCode=4624 AND recent_fails>=3
+| table _time target recent_fails logon_type

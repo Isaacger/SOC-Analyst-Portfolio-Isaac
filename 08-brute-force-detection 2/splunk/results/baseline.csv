@@ -1,0 +1,3 @@
+target,kind,"windows_with_failures","max_10m","p95_10m",total
+labfakeuser,"lab test",3,4,4,9
+labuser,"lab test",1,3,3,3

@@ -1,0 +1,6 @@
+// Data check before any detection: successful (4624) and failed (4625) logons per day, last 30 days.
+// Run 2026-12-03 ~14:23 local: 4625 = 8 (24 Nov), 12 (1 Dec), 1 (3 Dec); 4624 = 86, 62, 53. No data on other days (VM deallocated).
+SecurityEvent
+| where TimeGenerated > ago(30d) and EventID in (4624, 4625)
+| summarize count() by EventID, bin(TimeGenerated, 1d)
+| order by TimeGenerated desc

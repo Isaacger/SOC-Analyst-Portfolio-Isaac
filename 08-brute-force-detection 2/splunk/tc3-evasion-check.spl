@@ -1,0 +1,7 @@
+// TC3 evidence - the sliding-window count for EVERY failure, without the threshold filter.
+// Shows how close the slow attempt got to N = 5: with one failure every 4 minutes, fails_10m should never exceed 3.
+index=main sourcetype="WinEventLog:Security" EventCode=4625 earliest=-2h
+| eval target=mvindex(Nombre_de_cuenta,-1)
+| sort 0 _time
+| streamstats time_window=10m count AS fails_10m BY target
+| table _time target fails_10m Subestado

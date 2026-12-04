@@ -1,0 +1,10 @@
+// Detection B (Sentinel) - 3+ failures, then a successful logon for the same account within 15 minutes of the last failure.
+let fails = SecurityEvent
+| where TimeGenerated > ago(30d) and EventID == 4625
+| summarize failures = count(), lastFail = max(TimeGenerated) by TargetUserName, bin(TimeGenerated, 15m);
+SecurityEvent
+| where TimeGenerated > ago(30d) and EventID == 4624
+| join kind=inner fails on TargetUserName
+| where TimeGenerated between (lastFail .. (lastFail + 15m)) and failures >= 3
+| project TimeGenerated, TargetUserName, LogonType, IpAddress, failures, lastFail
+| order by TimeGenerated asc

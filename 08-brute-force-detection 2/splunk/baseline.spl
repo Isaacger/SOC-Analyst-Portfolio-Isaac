@@ -1,0 +1,9 @@
+// Step 3 - baseline: failed logons per account per 10 minutes, since 18 Nov 2026
+// Lab test accounts (earlier projects) are LABELLED, not deleted, so the baseline can be read both ways.
+index=main sourcetype="WinEventLog:Security" EventCode=4625 earliest="11/18/2026:00:00:00"
+| eval target=mvindex(Nombre_de_cuenta,-1)
+| eval kind=if(match(target,"^(labuser|labfakeuser|p08user)$"),"lab test","normal")
+| bin _time span=10m
+| stats count AS fails BY _time target kind
+| stats count AS windows_with_failures max(fails) AS max_10m perc95(fails) AS p95_10m sum(fails) AS total BY target kind
+| sort kind - max_10m

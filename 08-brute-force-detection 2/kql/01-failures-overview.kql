@@ -1,0 +1,5 @@
+// Every failed logon in the period, with the fields both detections use.
+SecurityEvent
+| where TimeGenerated > ago(30d) and EventID == 4625
+| project TimeGenerated, TargetUserName, LogonType, SubStatus, IpAddress, WorkstationName
+| order by TimeGenerated asc

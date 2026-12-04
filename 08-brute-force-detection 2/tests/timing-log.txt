@@ -1,0 +1,23 @@
+Project 08 - timing log (local time, Europe/Helsinki, UTC+2). Each time written BEFORE the action.
+
+Lockout threshold (net accounts): 10 in 10 min, lockout 10 min
+Baseline prediction (max fails / account / 10 min, written before running the baseline): 10   at 10:37
+Baseline run: 10:41 (measured: 0 normal, 4 lab-test peak)
+Hypothesis written: 11:05 (N = 5, T = 10 min)
+Test account p08user created: before 11:21 (screenshot 03_test-account.png)
+
+LENOVO (Splunk)
+TC1 start: 11:31:07   attempts: 6 wrong (runas, error 1326)   end: before 11:34:29
+     (Splunk: failures 11:31:42.428 -> 11:33:58.095; N=5 crossed at 11:32:53.392)
+TC4 correct password: 11:34:29 (runas, cmd opened as p08user)
+TC2 start: 12:07:35   1 wrong (error 1326), then 1 correct (cmd opened)   end: 12:09:32
+TC3 (1 wrong every ~4 min, no success): #1 12:27:34   #2 12:31:38   #3 12:36:00   #4 12:40:50
+
+AZURE VM (Sentinel) - tests not run (see report 8.1); times approximate, local
+~13:41  az vm start (Cloud Shell); VM running
+~13:52  NSG rule Allow-RDP-My-IP -> Wi-Fi IP /32; Windows App could not connect
+~14:08  NSG rule -> phone hotspot IP /32
+14:12:09 RDP attempt reached the VM (Sentinel 4625 at 12:12:09 UTC, LogonType 3, wrong user name)
+~14:17 and ~14:20  admin password reset (az vm user update) failed twice: password policy
+~14:23  switched to KQL on the VM's existing 30-day data
+~14:38  az vm deallocate; status: VM deallocated
