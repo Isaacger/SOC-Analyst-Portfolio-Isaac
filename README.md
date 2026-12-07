@@ -5,7 +5,7 @@
 ![Projects](https://img.shields.io/badge/projects-9%20complete-2E7D32)
 ![Practice](https://img.shields.io/badge/LetsDefend-2%20alerts-6E40C9)
 
-Hands-on projects from my own home lab. They show the day-to-day skills of a SOC analyst: collecting endpoint telemetry, investigating Windows events, writing detections in **SPL** and **KQL**, testing and tuning them, and documenting findings so another analyst can reproduce them.
+Hands-on projects from my own home lab. They show the day-to-day skills of a SOC analyst: collecting endpoint telemetry, investigating Windows events, reading network traffic, analysing phishing emails, writing detections in **SPL** and **KQL**, testing and tuning them, and documenting findings so another analyst can reproduce them.
 
 Every project includes the commands I ran, the evidence I collected, **what the evidence proves and what it doesn't**, and the problems I hit along the way.
 
@@ -20,6 +20,7 @@ Every project includes the commands I ran, the evidence I collected, **what the 
 | 🔁 | **Found a flaw in my own detection, fixed it, and proved the fix didn't fully work.** Diagnosed why and fixed it again: 2 incidents per attack → 3 → **1**. | [05 · Sentinel](05-sentinel-azure-soc-investigation/) |
 | 🛑 | **My monitoring tool was silently blocking every executable on the machine.** Traced it to Sysmon Event 27 in the same second and fixed it with one setting. | [01 · Telemetry](01-windows-endpoint-telemetry/) |
 | 📉 | **Cut Sysmon noise by 99% per hour** and proved process, network, file and DNS visibility survived, with config hashes matching what ran. | [03 · Sysmon](03-sysmon-endpoint-monitoring/) |
+| 📏 | **Measured before setting a threshold.** Baseline was 0 failed logons per 10 minutes, so I alert at 5, half of the lockout limit. 4 controlled tests behaved as predicted, and real data surfaced a genuine false positive. | [08 · Brute force](08-brute-force-detection/) |
 | 🎣 | **Every check said the email was safe; it was phishing.** SPF, DKIM and DMARC passed and 0/93 vendors flagged the link. Found 182 hidden Cyrillic letters and 393 invisible characters and wrote KQL that catches it. | [09 · Phishing](09-phishing-investigation/) |
 | 📡 | **My scans were isolated, but their DNS lookups weren't.** Found the leak in Sysmon and fixed it in the rules of engagement. | [06 · Recon](06-network-reconnaissance/) |
 
@@ -33,8 +34,8 @@ Every project includes the commands I ran, the evidence I collected, **what the 
 | 04 | [Windows Security Investigation with Splunk](04-splunk-investigation/) | 7 SPL hunting searches, a scheduled failed-logon alert validated with a controlled test, dashboard | Splunk SPL · Sysmon | ✅ Complete |
 | 05 | [Sentinel Azure SOC Investigation](05-sentinel-azure-soc-investigation/) | Azure telemetry pipeline, KQL hunting, brute-force and persistence detections tested and tuned | Microsoft Sentinel · KQL · Azure | ✅ Complete |
 | 06 | [Network Reconnaissance and Defensive Visibility](06-network-reconnaissance/) | Scoped Nmap recon of an isolated lab, then traced every scan's footprint in Sysmon and `auth.log` | Nmap · VirtualBox · Sysmon | ✅ Complete |
-| 07 | [Wireshark Traffic Analysis](07-wireshark-traffic-analysis/)| DNS, TCP and HTTP analysis | Wireshark | ✅ Complete |
-| 08 | [Brute Force Detection Engineering](08-brute-force-detection/) | Failed-logon detections in SPL and KQL, threshold tuning | Splunk · Sentinel | ✅ Complete |
+| 07 | [Wireshark Traffic Investigation](07-wireshark-traffic-analysis/) | Read the TCP handshake, DNS, HTTP vs HTTPS and an Nmap SYN scan packet by packet, then matched them to Sysmon on the endpoint | Wireshark · Nmap · Sysmon | ✅ Complete |
+| 08 | [Brute Force Detection Engineering](08-brute-force-detection/) | Set a threshold from a measured baseline, built burst and fails-then-success detections in SPL and KQL, and tested them with 4 controlled cases | Splunk SPL · Sentinel KQL | ✅ Complete |
 | 09 | [Phishing Investigation: When Every Check Passes](09-phishing-investigation/) | Proved a Ledger lure malicious although SPF, DKIM and DMARC passed and VirusTotal showed 0/93; wrote 3 KQL detections and tested them in Sentinel | Email headers · KQL · Defender XDR | ✅ Complete |
 | 10 | Malware Static Analysis | Hashes, strings, imports (safe samples only) | Static analysis tools | 🚧 Coming soon |
 | 11 | Vulnerability Assessment | Scanning an isolated vulnerable target, prioritised findings | Vulnerability scanners | 🚧 Coming soon |
@@ -70,7 +71,7 @@ Guided alert investigations from LetsDefend, kept separate from the projects abo
 | **Detection engineering** | Writing, testing and tuning detections · false-positive analysis · MITRE ATT&CK mapping |
 | **Email analysis** | Header forensics (Received chain, SPF, DKIM, DMARC alignment) · MIME and quoted-printable decoding · homoglyph and zero-width detection · IOC defanging |
 | **Investigation** | Timeline building · cross-source correlation · clock normalisation · evidence handling and sanitisation |
-| **Network** | Nmap discovery and service enumeration · scoping and rules of engagement · lab isolation |
+| **Network** | Wireshark packet analysis (TCP, DNS, HTTP, TLS) · Nmap discovery and service enumeration · scoping and rules of engagement · lab isolation |
 | **Cloud and scripting** | Azure (Log Analytics, Monitor Agent, DCR, Run Command) · PowerShell · Azure CLI |
 
 ## Lab
@@ -79,8 +80,8 @@ Guided alert investigations from LetsDefend, kept separate from the projects abo
 |---|---|
 | Windows endpoint | Lenovo laptop, Windows 10, Sysmon, Microsoft Defender |
 | Analyst workstation | MacBook Pro, macOS |
-| SIEM | Splunk Cloud (Projects 01–04) · Microsoft Sentinel on Azure (Projects 05 and 09) |
-| Isolated network lab | VirtualBox host-only network with Metasploitable 2 (Project 06) |
+| SIEM | Splunk Cloud (Projects 01–04, 08) · Microsoft Sentinel on Azure (Projects 05, 08, 09) |
+| Isolated network lab | VirtualBox host-only network with Metasploitable 2 (Projects 06, 07) |
 
 ## Ground rules
 
