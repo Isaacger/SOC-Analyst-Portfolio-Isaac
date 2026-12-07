@@ -1,4 +1,4 @@
-[← Back to README](../README.md) · [Evidence register](../docs/evidence-register.md) · [Full report](../docs/full-report.md)
+[← Back to README](../README.md) · [Evidence register](../docs/evidence-register.md) · [Full report](../docs/report.md)
 
 # Evidence
 

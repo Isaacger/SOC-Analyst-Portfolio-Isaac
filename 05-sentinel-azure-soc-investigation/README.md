@@ -11,7 +11,7 @@
 
 What makes the project worth reading is what went wrong. I troubleshot a connector that said "Connected" but sent no data. I found two flaws in my own detection rule, fixed them, tested the fix, and found it **didn't fully work**. I then diagnosed why and fixed it again. That took the rule from **2 incidents per attack → 3 → 1**.
 
-**Quick links:** [Investigation 03 — the detection-engineering story](docs/investigations/03-rule-v2-validation.md) · [Full report](docs/full-report.md) · [KQL queries](kql/) · [Evidence register](docs/evidence-register.md) · [Commands](commands/)
+**Quick links:** [Investigation 03 — the detection-engineering story](docs/investigations/03-rule-v2-validation.md) · [Full report](docs/report.md) · [KQL queries](kql/) · [Evidence register](docs/evidence-register.md) · [Commands](commands/)
 
 ---
 
@@ -135,7 +135,7 @@ Two v1 incidents were closed without a classification, and the portal wouldn't l
 │   ├── 01-infrastructure/   02-ingestion/   03-investigation/
 │   └── 04-detection/        05-triage/      06-cleanup/
 └── docs/
-    ├── full-report.md           # complete technical write-up
+    ├── report.md                # complete technical write-up
     ├── evidence-register.md     # every screenshot: what it proves + related query
     └── investigations/          # 01 failed unlock · 02 v1 incidents · 03 v2 → v2.1 validation
 ```
@@ -144,7 +144,7 @@ Two v1 incidents were closed without a classification, and the portal wouldn't l
 
 1. This README, for the story.
 2. [Investigation 03](docs/investigations/03-rule-v2-validation.md), the detection-engineering loop: test → diagnose → fix → retest.
-3. [`docs/full-report.md`](docs/full-report.md), for every step, result and decision.
+3. [`docs/report.md`](docs/report.md), for every step, result and decision.
 4. The [`kql/`](kql/) folder. Each file has its objective, operators, false positives and result in the header.
 5. The [evidence register](docs/evidence-register.md), to match any claim to its screenshot.
 

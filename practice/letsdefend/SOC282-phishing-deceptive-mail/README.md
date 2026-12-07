@@ -145,3 +145,7 @@ The later steps (threat intelligence results, log entries, containment) were com
 - [MITRE ATT&CK T1566.002 – Spearphishing Link](https://attack.mitre.org/techniques/T1566/002/)
 - [MITRE ATT&CK T1204 – User Execution](https://attack.mitre.org/techniques/T1204/)
 - [VirusTotal](https://www.virustotal.com/) · [ANY.RUN](https://any.run/) · [URLScan](https://urlscan.io/)
+
+---
+
+**Author:** Isaac De Arco · [LinkedIn](https://www.linkedin.com/in/isaacdearcosalcedo) · Junior SOC Analyst / Blue Team

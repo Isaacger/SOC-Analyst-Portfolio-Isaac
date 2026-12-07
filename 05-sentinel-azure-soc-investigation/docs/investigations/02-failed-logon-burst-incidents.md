@@ -1,4 +1,4 @@
-[← Back to README](../../README.md) · [All investigations](README.md) · [Full report](../full-report.md) · [Evidence register](../evidence-register.md)
+[← Back to README](../../README.md) · [All investigations](README.md) · [Full report](../report.md) · [Evidence register](../evidence-register.md)
 
 # Investigation 02 — Failed-logon burst, incidents 1 and 2
 

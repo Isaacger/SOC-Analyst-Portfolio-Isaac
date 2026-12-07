@@ -1,4 +1,4 @@
-[← Back to README](../../README.md) · [All investigations](README.md) · [Full report](../full-report.md) · [Evidence register](../evidence-register.md)
+[← Back to README](../../README.md) · [All investigations](README.md) · [Full report](../report.md) · [Evidence register](../evidence-register.md)
 
 # Investigation 01 — Single failed unlock (Event ID 4625)
 

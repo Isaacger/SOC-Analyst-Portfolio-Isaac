@@ -1,4 +1,4 @@
-[← Back to README](../../README.md) · [Full report](../full-report.md) · [Evidence register](../evidence-register.md) · [KQL](../../kql/)
+[← Back to README](../../README.md) · [Full report](../report.md) · [Evidence register](../evidence-register.md) · [KQL](../../kql/)
 
 # Investigations
 

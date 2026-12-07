@@ -1,4 +1,4 @@
-[← Project 08](README.md) · [Report](report.md) · [Hypothesis](hypothesis.md) · [Test plan](tests/test-plan.md) · [Evidence index](appendix.md) · [Portfolio](../README.md)
+[← Project 08](../README.md) · [Report](report.md) · [Hypothesis](hypothesis.md) · [Test plan](../tests/test-plan.md) · [Evidence index](evidence-register.md) · [Portfolio](../../README.md)
 
 # Project 08 — Brute Force Detection Engineering
 
@@ -14,7 +14,7 @@
 Conclusion labels used in this report:
 **[Observed]** seen directly in a file or screenshot · **[Confirmed]** observed in two or more independent sources · **[Interpretation]** my reading of what was observed · **[Hypothesis]** a likely explanation that still needs a test · **[Unknown]** no evidence either way.
 
-Evidence IDs (`E01`–`E19`, `R01`–`R02`, `T01`) are listed in [appendix.md](appendix.md).
+Evidence IDs (`E01`–`E19`, `R01`–`R02`, `T01`) are listed in [evidence register](evidence-register.md).
 
 ---
 
@@ -61,7 +61,7 @@ Rules I followed:
 
 **Scenario:** an attacker guesses passwords against a local account. A SOC needs a rule that fires on that pattern, ignores normal typing mistakes, and also raises a higher-priority alert when the guessing succeeds.
 
-**Hypothesis, written 2026-12-03 11:05, before any test** ([hypothesis.md](hypothesis.md)):
+**Hypothesis, written 2026-12-03 11:05, before any test** ([hypothesis](hypothesis.md)):
 
 > If someone guesses passwords against a local account, I expect at least **5** 4625 events with SubStatus **0xC000006A** for the **same account** within **10 minutes**, LogonType **2**. Normal use in my baseline peaks at **0** per 10 minutes, so N = 5 leaves a margin of 2 above my worst human-like case (3).
 
@@ -132,7 +132,7 @@ Get-Date -Format "HH:mm:ss"
 runas /user:p08user cmd
 ```
 
-with the password typed at the `runas` prompt. Before each test, `Get-Date` gave the time for the timing log (T01). The full plan is in [tests/test-plan.md](tests/test-plan.md).
+with the password typed at the `runas` prompt. Before each test, `Get-Date` gave the time for the timing log (T01). The full plan is in [tests/test-plan.md](../tests/test-plan.md).
 
 ### 6.4 Detections
 

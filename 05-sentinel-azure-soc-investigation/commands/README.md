@@ -1,4 +1,4 @@
-[← Back to README](../README.md) · [KQL](../kql/) · [Full report](../docs/full-report.md) · [Evidence register](../docs/evidence-register.md)
+[← Back to README](../README.md) · [KQL](../kql/) · [Full report](../docs/report.md) · [Evidence register](../docs/evidence-register.md)
 
 # Commands
 

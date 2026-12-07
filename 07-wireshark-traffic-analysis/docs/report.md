@@ -1,10 +1,10 @@
-[← Project 07](README.md) · [Report](report.md) · [Filters](filters.txt) · [Evidence index](appendix.md) · [Portfolio](../README.md)
+[← Project 07](../README.md) · [Report](report.md) · [Filters](../filters.txt) · [Evidence index](evidence-register.md) · [Portfolio](../../README.md)
 
 # Project 07 — Wireshark Traffic Investigation
 
 | | |
 |---|---|
-| Status | Complete · **passed (82), on time** |
+| Status | Complete |
 | Work sessions | **Wed 2026-12-02**: lab capture (HTTP, scan), analysis, DNS re-capture with `nslookup`, HTTPS capture of example.com, Sysmon correlation, write-up |
 | Report date | 2026-12-02 |
 | Author | Isaac De Arco |
@@ -14,7 +14,7 @@
 Conclusion labels used in this report:
 **[Observed]** read directly from a packet, screenshot or output · **[Interpretation]** my reading of what was observed · **[Confirmed]** a check that settles it.
 
-Evidence IDs (`E01`–`E19`, `P01`–`P02`, `R01`–`R04`, `T01`) are listed in [appendix.md](appendix.md).
+Evidence IDs (`E01`–`E19`, `P01`–`P02`, `R01`–`R04`, `T01`) are listed in [evidence register](evidence-register.md).
 
 ---
 
@@ -301,4 +301,4 @@ See E15, E16, E18 and E19, and section 9.
 
 ## Appendix D: Evidence index
 
-All screenshots, captures and exports with their IDs, times and masking: [appendix.md](appendix.md).
+All screenshots, captures and exports with their IDs, times and masking: [evidence register](evidence-register.md).

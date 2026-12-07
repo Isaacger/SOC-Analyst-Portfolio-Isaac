@@ -1,6 +1,6 @@
-[← Project 06](../README.md) · [Report](../report/report.md) · [Findings](../analysis/findings.md) · [Timeline](../analysis/timeline.md) · [Evidence index](../report/appendix.md) · [Portfolio](../../README.md)
+[← Project 06](../README.md) · [Report](report.md) · [Findings](../analysis/findings.md) · [Timeline](../analysis/timeline.md) · [Evidence index](evidence-register.md) · [Portfolio](../../README.md)
 
-# Project 06 — Network Reconnaissance & Defensive Visibility
+# Project 06 — Network Reconnaissance and Defensive Visibility
 
 | | |
 |---|---|
@@ -14,7 +14,7 @@
 Conclusion labels used in this report:
 **[Observed]** seen directly in a file or screenshot · **[Confirmed]** observed in two or more independent sources · **[Interpretation]** my reading of what was observed · **[Hypothesis]** a likely explanation that still needs a test · **[Unknown]** no evidence either way.
 
-Evidence IDs (`E01`–`E12`, `S01`–`S06`, `T01`–`T02`) are listed in [appendix.md](appendix.md).
+Evidence IDs (`E01`–`E12`, `S01`–`S06`, `T01`–`T02`) are listed in [evidence register](evidence-register.md).
 
 ---
 
@@ -32,7 +32,7 @@ I ran authorised Nmap reconnaissance from a Windows 10 host against a Metasploit
 
 ## 3. Scope and Authorisation
 
-I own every system in scope. The full rationale is in [../docs/scope-and-roe.md](../docs/scope-and-roe.md).
+I own every system in scope. The full rationale is in [../docs/scope-and-roe.md](scope-and-roe.md).
 
 | In scope | Out of scope |
 |---|---|
@@ -82,7 +82,7 @@ Checks I1–I8 ran on 2026-11-27, before the scans. The MacBook check (I7) is un
 
 ### Topology
 
-See [../docs/topology.md](../docs/topology.md).
+See [../docs/topology.md](topology.md).
 
 ## 5. Scenario and Hypothesis
 
@@ -194,7 +194,7 @@ The full service inventory and risk notes are in [../analysis/findings.md](../an
 | `nmap -n -sn 192.168.56.101` | Host up, MAC `08:00:27:83:F3:CA`, 0.51 s. `-n` turns off all DNS lookups | E10 [Observed] |
 | Sysmon Event 3 query, last 30 min, messages matching `192.168.56.101`, first 10 | Only OneDrive connections shown, no nmap events | T02 [Observed] |
 
-**[Interpretation]** Per the Nmap documentation, `-n` prevents the lookups behind F7, and the test confirms the option works in this lab. The Sysmon check is **inconclusive**, though. The query kept only events whose message contains `192.168.56.101`, while a DNS event goes to `172.20.10.1`, so a DNS event could not have shown up either way. A clean before/after comparison needs a query filtered on the process (`-match 'nmap'`). The rules of engagement now require `-n` on every lab scan ([scope-and-roe.md](../docs/scope-and-roe.md)). The full test write-up and the 2-minute closing procedure are in [Test 1B](../docs/test-1b-sysmon-dns-comparison.md).
+**[Interpretation]** Per the Nmap documentation, `-n` prevents the lookups behind F7, and the test confirms the option works in this lab. The Sysmon check is **inconclusive**, though. The query kept only events whose message contains `192.168.56.101`, while a DNS event goes to `172.20.10.1`, so a DNS event could not have shown up either way. A clean before/after comparison needs a query filtered on the process (`-match 'nmap'`). The rules of engagement now require `-n` on every lab scan ([scope-and-roe.md](scope-and-roe.md)). The full test write-up and the 2-minute closing procedure are in [Test 1B](test-1b-sysmon-dns-comparison.md).
 
 ### 7.5 Clock correlation
 

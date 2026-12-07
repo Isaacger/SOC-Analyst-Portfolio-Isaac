@@ -1,4 +1,4 @@
-[← Back to README](../README.md) · [Full report](../docs/full-report.md) · [Evidence register](../docs/evidence-register.md) · [Investigations](../docs/investigations/)
+[← Back to README](../README.md) · [Full report](../docs/report.md) · [Evidence register](../docs/evidence-register.md) · [Investigations](../docs/investigations/)
 
 # KQL queries
 

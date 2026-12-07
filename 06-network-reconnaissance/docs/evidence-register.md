@@ -1,4 +1,4 @@
-[← Project 06](../README.md) · [Report](../report/report.md) · [Findings](../analysis/findings.md) · [Timeline](../analysis/timeline.md) · [Evidence index](../report/appendix.md) · [Portfolio](../../README.md)
+[← Project 06](../README.md) · [Report](report.md) · [Findings](../analysis/findings.md) · [Timeline](../analysis/timeline.md) · [Evidence index](evidence-register.md) · [Portfolio](../../README.md)
 
 # Appendix: evidence index and integrity
 
@@ -8,18 +8,18 @@ Times are UTC+2. "Time basis" tells you how reliable each time is. See [../analy
 
 | ID | File | Date / time | Time basis | What it shows | Supports | Masked |
 |---|---|---|---|---|---|---|
-| E01 | `E01_2026-11-27_nmap-installer-verification.png` | 27 Nov, saved 14:34 | file time | `Get-AuthenticodeSignature` = Valid (Nmap Software LLC / DigiCert). SHA-256 `22E5928D…3782F1B` of `nmap-7.993-setup.exe` | Tool integrity, §4 | username |
-| E02 | `E02_2026-11-27_virtualbox-adapter-host-only.png` | 27 Nov, saved 14:52 | file time | VM `metasploitable2` Adapter 1 → host-only, promiscuous deny, MAC `08002783F3CA`, cable connected | I1 | — |
-| E03 | `E03_2026-11-27_target-isolation-checks.png` | 27 Nov, saved 15:16 | file time | `loadkeys es`, `ifconfig eth0` (.101), `route -n` (no gateway), `ping 8.8.8.8` → unreachable | I2–I4 | — |
-| E04 | `E04_2026-11-27_scanner-ping-and-forwarding.png` | 27 Nov, saved 15:24 | file time | Failed `ping -c`, then `ping -n 3` 3/3 replies; forwarding query returns nothing | I5–I6 | — |
-| E05 | `E05_2026-11-27_virtualbox-snapshots.png` | 27 Nov 15:38 | in-image | *Instantánea 1* 14:48, *Instantánea 2* 15:38, VM *Apagada* (powered off) | I8, RoE 4 | — |
-| E06 | `E06_undated_macbook-ping-target.png` | **undated** | none | MacBook `ping -c 3 192.168.56.101` → 100 % loss | I7 | user@host |
-| E07 | `E07_2026-11-27_target-authlog.png` | 27 Nov, saved 16:30; log 08:36–09:17 target | log lines | Poweroff, boot, login, `sshd`/`rlogind` footprint of the 15:47 `-sV`; no SYN-scan footprint | §7.3, §7.4, clock | — |
-| E08 | `E08_2026-11-27_sysmon-event3-nmap.png` | 27 Nov 16:08–16:21 | in-image | 5 nmap Event 3 records: 4× UDP DNS → `172.20.10.1:53`, 1× TCP → `.101:21` | §7.3, §7.4, F7 | user, host ×5 |
-| E09 | `E09_2026-11-30_target-authlog.png` | 30 Nov, saved 13:38; log 06:25–06:30 target | log lines | `sshd` + 6× `rlogind` footprint of scan 03 | §7.4, clock anchor | — |
-| E10 | `E10_2026-11-30_dns-hygiene-nmap-n-test.png` | 30 Nov 18:04 | in-image | `nmap -n -sn 192.168.56.101`: host up, 0.51 s | F7 fix test, §7.4.1 | — |
-| E11 | `E11_2026-11-30_target-time-timezone-lease-rpcinfo.png` | 30 Nov, saved 18:27; VM `date` 08:33:49 EST | in-image (VM clock) | No `dhcp3` lease file; `sudo poweroff` password refused; `rpcinfo` not found; `date` → EST | Time zone, §7.2, §7.5 | — |
-| E12 | `E12_2026-11-30_virtualbox-dhcp-server-config.png` | 30 Nov, saved 18:32 | file time | Host-only adapter `192.168.56.1/24`; DHCP enabled, server `.100`, mask `/24`, pool `.101`–`.254` | I9, §7.1 | — |
+| E01 | [`E01_2026-11-27_nmap-installer-verification.png`](../screenshots/E01_2026-11-27_nmap-installer-verification.png) | 27 Nov, saved 14:34 | file time | `Get-AuthenticodeSignature` = Valid (Nmap Software LLC / DigiCert). SHA-256 `22E5928D…3782F1B` of `nmap-7.993-setup.exe` | Tool integrity, §4 | username |
+| E02 | [`E02_2026-11-27_virtualbox-adapter-host-only.png`](../screenshots/E02_2026-11-27_virtualbox-adapter-host-only.png) | 27 Nov, saved 14:52 | file time | VM `metasploitable2` Adapter 1 → host-only, promiscuous deny, MAC `08002783F3CA`, cable connected | I1 | — |
+| E03 | [`E03_2026-11-27_target-isolation-checks.png`](../screenshots/E03_2026-11-27_target-isolation-checks.png) | 27 Nov, saved 15:16 | file time | `loadkeys es`, `ifconfig eth0` (.101), `route -n` (no gateway), `ping 8.8.8.8` → unreachable | I2–I4 | — |
+| E04 | [`E04_2026-11-27_scanner-ping-and-forwarding.png`](../screenshots/E04_2026-11-27_scanner-ping-and-forwarding.png) | 27 Nov, saved 15:24 | file time | Failed `ping -c`, then `ping -n 3` 3/3 replies; forwarding query returns nothing | I5–I6 | — |
+| E05 | [`E05_2026-11-27_virtualbox-snapshots.png`](../screenshots/E05_2026-11-27_virtualbox-snapshots.png) | 27 Nov 15:38 | in-image | *Instantánea 1* 14:48, *Instantánea 2* 15:38, VM *Apagada* (powered off) | I8, RoE 4 | — |
+| E06 | [`E06_undated_macbook-ping-target.png`](../screenshots/E06_undated_macbook-ping-target.png) | **undated** | none | MacBook `ping -c 3 192.168.56.101` → 100 % loss | I7 | user@host |
+| E07 | [`E07_2026-11-27_target-authlog.png`](../screenshots/E07_2026-11-27_target-authlog.png) | 27 Nov, saved 16:30; log 08:36–09:17 target | log lines | Poweroff, boot, login, `sshd`/`rlogind` footprint of the 15:47 `-sV`; no SYN-scan footprint | §7.3, §7.4, clock | — |
+| E08 | [`E08_2026-11-27_sysmon-event3-nmap.png`](../screenshots/E08_2026-11-27_sysmon-event3-nmap.png) | 27 Nov 16:08–16:21 | in-image | 5 nmap Event 3 records: 4× UDP DNS → `172.20.10.1:53`, 1× TCP → `.101:21` | §7.3, §7.4, F7 | user, host ×5 |
+| E09 | [`E09_2026-11-30_target-authlog.png`](../screenshots/E09_2026-11-30_target-authlog.png) | 30 Nov, saved 13:38; log 06:25–06:30 target | log lines | `sshd` + 6× `rlogind` footprint of scan 03 | §7.4, clock anchor | — |
+| E10 | [`E10_2026-11-30_dns-hygiene-nmap-n-test.png`](../screenshots/E10_2026-11-30_dns-hygiene-nmap-n-test.png) | 30 Nov 18:04 | in-image | `nmap -n -sn 192.168.56.101`: host up, 0.51 s | F7 fix test, §7.4.1 | — |
+| E11 | [`E11_2026-11-30_target-time-timezone-lease-rpcinfo.png`](../screenshots/E11_2026-11-30_target-time-timezone-lease-rpcinfo.png) | 30 Nov, saved 18:27; VM `date` 08:33:49 EST | in-image (VM clock) | No `dhcp3` lease file; `sudo poweroff` password refused; `rpcinfo` not found; `date` → EST | Time zone, §7.2, §7.5 | — |
+| E12 | [`E12_2026-11-30_virtualbox-dhcp-server-config.png`](../screenshots/E12_2026-11-30_virtualbox-dhcp-server-config.png) | 30 Nov, saved 18:32 | file time | Host-only adapter `192.168.56.1/24`; DHCP enabled, server `.100`, mask `/24`, pool `.101`–`.254` | I9, §7.1 | — |
 
 ## B. Raw scan evidence (`scans/p06/`, unedited)
 

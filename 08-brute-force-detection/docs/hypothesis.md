@@ -1,4 +1,4 @@
-[← Project 08](README.md) · [Report](report.md) · [Hypothesis](hypothesis.md) · [Test plan](tests/test-plan.md) · [Evidence index](appendix.md) · [Portfolio](../README.md)
+[← Project 08](../README.md) · [Report](report.md) · [Hypothesis](hypothesis.md) · [Test plan](../tests/test-plan.md) · [Evidence index](evidence-register.md) · [Portfolio](../../README.md)
 
 # Hypothesis — written before testing
 

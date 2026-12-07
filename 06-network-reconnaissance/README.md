@@ -1,6 +1,6 @@
 [← Back to portfolio](../README.md)
 
-# Project 06 — Network Reconnaissance & Defensive Visibility
+# Project 06 — Network Reconnaissance and Defensive Visibility
 
 ![Nmap](https://img.shields.io/badge/Nmap-7.993-0E83CD)
 ![Lab](https://img.shields.io/badge/lab-isolated%20VirtualBox-6E40C9)
@@ -9,7 +9,7 @@
 
 Authorised Nmap reconnaissance of an isolated VirtualBox lab, followed by a defender's-eye review of what each scan left behind on the scanner (Sysmon) and on the target (`auth.log`). No exploitation.
 
-**Quick links:** [Full report](report/report.md) · [Findings](analysis/findings.md) · [Timeline](analysis/timeline.md) · [Evidence index](report/appendix.md) · [Scope & RoE](docs/scope-and-roe.md) · [Scan commands](commands/scan-commands.ps1)
+**Quick links:** [Full report](docs/report.md) · [Findings](analysis/findings.md) · [Timeline](analysis/timeline.md) · [Evidence register](docs/evidence-register.md) · [Scope & RoE](docs/scope-and-roe.md) · [Scan commands](commands/scan-commands.ps1)
 
 ---
 
@@ -22,7 +22,6 @@ Authorised Nmap reconnaissance of an isolated VirtualBox lab, followed by a defe
 | ATT&CK | T1018 Remote System Discovery, T1046 Network Service Discovery |
 | Sessions | Fri 2026-11-27 · Mon 2026-11-30 (UTC+2) |
 | Status | ✅ Complete |
-| Report | [report/report.md](report/report.md) |
 
 ## Lab topology
 
@@ -59,23 +58,50 @@ flowchart TB
 
 Details and the host table: [docs/topology.md](docs/topology.md) · Scope rationale: [docs/scope-and-roe.md](docs/scope-and-roe.md)
 
-## Key results
+## Results at a glance
 
-- **3 hosts** on the lab network: the scanner (`.1`), the VirtualBox DHCP server (`.100`, confirmed from the VirtualBox config) and Metasploitable (`.101`). ARP and ICMP discovery found the same hosts, but ICMP took **21× longer**.
-- **30 open TCP ports** on Friday. On Monday, **26 were open and 25 returned a version**: 4 dynamic RPC ports had changed, most likely after a VM reboot. UDP showed **2 open** ports and **3 open|filtered**.
-- **Top 3 risks:**
-  1. 1524/tcp advertises an **unauthenticated root shell**.
-  2. Cleartext, trust-based **telnet and r-services** (23, 512–514).
-  3. **Databases exposed** to the subnet (3306, 5432).
-- **Defender view:** the SYN scan was invisible to both Sysmon and `auth.log`. The connect and version scans showed up in both. The target runs on **EST**, so its clock reads 7 h behind the scanner. Once that was corrected, every log line was matched to a specific scan.
-- **Unexpected finding (F7):** the scan packets stayed in the lab, but **Nmap's DNS lookups went out through the internet-connected hotspot**. The fix, `-n`, was tested and added to the rules of engagement.
+| Area | Result | Evidence |
+|---|---|---|
+| Isolation | Proved three ways before scanning: no gateway on the target, no forwarding on the scanner, and no reachability from a device outside the lab | [E03](screenshots/E03_2026-11-27_target-isolation-checks.png), [E04](screenshots/E04_2026-11-27_scanner-ping-and-forwarding.png), [E06](screenshots/E06_undated_macbook-ping-target.png) |
+| Discovery | **3 hosts:** the scanner (`.1`), the VirtualBox DHCP server (`.100`) and Metasploitable (`.101`). ARP and ICMP found the same hosts, but ICMP took **21× longer** | [S01](scans/p06/01-discovery.nmap), [S02](scans/p06/01b-discovery-icmp.nmap), [E12](screenshots/E12_2026-11-30_virtualbox-dhcp-server-config.png) |
+| Ports and services | **30 open TCP ports** on Friday. On Monday **26 were open and 25 returned a version**: 4 dynamic RPC ports had changed, most likely after a VM reboot. UDP: **2 open**, **3 open\|filtered** | [S03](scans/p06/02-tcp-all.nmap), [S04](scans/p06/03-versions.nmap), [S05](scans/p06/04-udp-top20.nmap) |
+| **Top 3 risks** | 1524/tcp advertises an **unauthenticated root shell** · cleartext, trust-based **telnet and r-services** (23, 512–514) · **databases exposed** to the subnet (3306, 5432) | [Findings](analysis/findings.md) |
+| **Defender view** | The SYN scan was invisible to both Sysmon and `auth.log`. The connect and version scans showed up in both. The target runs on **EST**, 7 h behind the scanner; once corrected, every log line matched a specific scan | [E07](screenshots/E07_2026-11-27_target-authlog.png), [E08](screenshots/E08_2026-11-27_sysmon-event3-nmap.png), [E09](screenshots/E09_2026-11-30_target-authlog.png), [E11](screenshots/E11_2026-11-30_target-time-timezone-lease-rpcinfo.png) |
+| **Unexpected finding (F7)** | The scan packets stayed in the lab, but **Nmap's DNS lookups went out through the internet-connected hotspot**. The fix, `-n`, was tested and added to the rules of engagement | [E08](screenshots/E08_2026-11-27_sysmon-event3-nmap.png), [E10](screenshots/E10_2026-11-30_dns-hygiene-nmap-n-test.png) |
+
+**The leak, seen by Sysmon:** one Event 3 is Nmap's TCP connect to the target (`.101:21`); the other four are Nmap's DNS lookups leaving through the hotspot to `172.20.10.1:53` ([E08](screenshots/E08_2026-11-27_sysmon-event3-nmap.png)):
+
+![Sysmon Event 3: nmap.exe connections, including DNS to the hotspot](screenshots/E08_2026-11-27_sysmon-event3-nmap.png)
+
+**The target's side:** the version scan left an `sshd` line and six `rlogind` connections in `auth.log`, stamped 06:30 EST, which is 13:30 on the scanner's clock ([E09](screenshots/E09_2026-11-30_target-authlog.png)):
+
+![Metasploitable auth.log: sshd and rlogind lines from the version scan](screenshots/E09_2026-11-30_target-authlog.png)
+
+## What went wrong & what I learned
+
+**1. Isolating the packets isn't the same as isolating the tool.** The scan traffic never left the lab, but Nmap's reverse-DNS lookups followed the host's normal routing, out through the phone hotspot (F7). `-n` turns them off; I tested it ([E10](screenshots/E10_2026-11-30_dns-hygiene-nmap-n-test.png)) and wrote it into the rules of engagement.
+
+**2. The clocks disagreed by 7 hours.** The target runs on EST, the scanner on UTC+2. Nothing correlated until I confirmed the target's time zone ([E11](screenshots/E11_2026-11-30_target-time-timezone-lease-rpcinfo.png)) and corrected for it.
+
+**3. I didn't write a prediction before the scans** (report §5). Without one, I couldn't show what I expected to find. Projects 07 and 08 write the prediction down first.
+
+**4. Capture logs right after each scan, not once at the end.** Tying each log line to one specific scan is much easier when the log is saved straight after it.
+
+**5. Build the query for the event you're looking for.** Filtering Sysmon on the target IP could never show the DNS leak, because those events go to the hotspot. Filtering on the process (`nmap.exe`) did.
+
+## MITRE ATT&CK
+
+| Tactic | Technique | Evidence |
+|---|---|---|
+| Discovery | **T1018** Remote System Discovery | Scans 01, 01b ([S01](scans/p06/01-discovery.nmap), [S02](scans/p06/01b-discovery-icmp.nmap)) |
+| Discovery | **T1046** Network Service Discovery | Scans 02–05 ([S03](scans/p06/02-tcp-all.nmap)–[S06](scans/p06/05-connect-scan.nmap)) |
 
 ## How to review
 
-1. [report/report.md](report/report.md): the full 13-section write-up.
+1. [Full report](docs/report.md): the full 13-section write-up.
 2. [analysis/findings.md](analysis/findings.md): the service inventory and prioritised remediation.
 3. [analysis/timeline.md](analysis/timeline.md) and [analysis/correlation.md](analysis/correlation.md): how the evidence fits together.
-4. [report/appendix.md](report/appendix.md): the evidence index (E01–E12, S01–S06, T01–T02, X01–X03) and hashes.
+4. [Evidence register](docs/evidence-register.md): the evidence index (E01–E12, S01–S06, T01–T02, X01–X03) and hashes.
 
 ## How to reproduce
 
@@ -87,9 +113,8 @@ Details and the host table: [docs/topology.md](docs/topology.md) · Scope ration
 
 | Path | Purpose |
 |---|---|
-| `report/` | Full report and evidence appendix |
+| `docs/` | Full report, evidence register, topology, scope and RoE, Test 1B (Sysmon DNS comparison), open items |
 | `analysis/` | Findings, timeline, cross-source correlation |
-| `docs/` | Topology, scope and RoE, Test 1B (Sysmon DNS comparison), open items |
 | `commands/` | Exact commands, isolation checks, verbatim terminal excerpts, sanitisation record |
 | `scans/p06/` | Raw Nmap output, **unedited**, with `SHA256SUMS` |
 | `screenshots/` | Sanitised evidence E01–E12, captions in `screenshots/README.md` |

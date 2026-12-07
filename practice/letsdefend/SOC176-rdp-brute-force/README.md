@@ -133,3 +133,7 @@ Alert when **one source IP produces several 4625 events and then a 4624 for the 
 - [MITRE ATT&CK T1110 – Brute Force](https://attack.mitre.org/techniques/T1110/) · [T1078 – Valid Accounts](https://attack.mitre.org/techniques/T1078/) · [T1133 – External Remote Services](https://attack.mitre.org/techniques/T1133/)
 - [Microsoft: 4625 An account failed to log on](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625)
 - [APNIC WHOIS](https://wq.apnic.net/) · [VirusTotal](https://www.virustotal.com/)
+
+---
+
+**Author:** Isaac De Arco · [LinkedIn](https://www.linkedin.com/in/isaacdearcosalcedo) · Junior SOC Analyst / Blue Team

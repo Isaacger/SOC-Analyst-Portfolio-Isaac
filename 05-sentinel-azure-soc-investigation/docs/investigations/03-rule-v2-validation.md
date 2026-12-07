@@ -1,4 +1,4 @@
-[← Back to README](../../README.md) · [All investigations](README.md) · [Full report](../full-report.md) · [Evidence register](../evidence-register.md)
+[← Back to README](../../README.md) · [All investigations](README.md) · [Full report](../report.md) · [Evidence register](../evidence-register.md)
 
 # Investigation 03 — Rule v2 validation: from three incidents to one
 
