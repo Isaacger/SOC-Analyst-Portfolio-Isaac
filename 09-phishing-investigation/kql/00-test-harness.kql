@@ -1,0 +1,44 @@
+// 00 - Test harness: run the three detection rules against test data
+// Runs in ANY Log Analytics workspace (Sentinel > Logs). It builds its own tables with datatable,
+// so no Defender for Office 365 data is needed.
+//
+// Test rows
+//   msg-001  the real sample's values (subject, sender, Return-Path domain, portal URL shape, Junk delivery)
+//            The portal subdomain is replaced with "test-portal" so no live phishing link is stored here.
+//   msg-002  benign: internal "Important:" notice           -> must NOT fire
+//   msg-003  benign: genuine Zoho invoice link              -> must NOT fire
+//   msg-004  synthetic: subject with a Cyrillic "а" in "Pаyment" -> R3 must fire
+//   msg-005  benign: "Invoice for October" (capital I)      -> must NOT fire
+// Expected result: 3 rows  -> msg-001 R1, msg-001 R2, msg-004 R3
+let EmailEvents = datatable(Timestamp:datetime, NetworkMessageId:string, RecipientEmailAddress:string, SenderFromAddress:string, SenderFromDomain:string, SenderMailFromDomain:string, Subject:string, DeliveryLocation:string)
+[
+    datetime(2026-10-20 12:01:57), "msg-001", "user1@lab.local", "notifications@zohocreatorportal.com", "zohocreatorportal.com", "usmails.mailer-zp.com", "lmportant Message!", "Junk folder",
+    datetime(2026-10-21 09:00:00), "msg-002", "user2@lab.local", "it@lab.local", "lab.local", "lab.local", "Important: maintenance tonight", "Inbox/folder",
+    datetime(2026-10-21 10:00:00), "msg-003", "user3@lab.local", "noreply@zoho.com", "zoho.com", "zoho.com", "Your Zoho invoice", "Inbox/folder",
+    datetime(2026-10-21 11:00:00), "msg-004", "user4@lab.local", "billing@paypal-secure.example", "paypal-secure.example", "paypal-secure.example", "Pаyment confirmation required", "Inbox/folder",
+    datetime(2026-10-21 12:00:00), "msg-005", "user5@lab.local", "hr@lab.local", "lab.local", "lab.local", "Invoice for October", "Inbox/folder"
+];
+let EmailUrlInfo = datatable(NetworkMessageId:string, Url:string, UrlDomain:string)
+[
+    "msg-001", "https://test-portal.zohocreatorportal.com/936084219/portal/ma-premi-re-application-creator/confirmPassword", "test-portal.zohocreatorportal.com",
+    "msg-002", "https://intranet.lab.local/maintenance", "intranet.lab.local",
+    "msg-003", "https://www.zoho.com/invoice", "www.zoho.com"
+];
+let AppPortalDomains = dynamic(["zohocreatorportal.com"]);
+// R1 - password-setup link on a low-code app portal
+let R1 = EmailUrlInfo
+    | extend Platform = extract(@"([a-z0-9-]+\.[a-z]+)$", 1, UrlDomain)
+    | where Platform in (AppPortalDomains)
+    | where Url contains "confirmPassword" or Url contains "/portal/"
+    | join kind=inner (EmailEvents) on NetworkMessageId
+    | project Rule = "R1 app-portal password link", NetworkMessageId, SenderFromAddress, Subject, DeliveryLocation, Detail = UrlDomain;
+// R2 - lowercase "l" posing as a capital "I" in common subject words
+let R2 = EmailEvents
+    | where Subject matches regex @"\bl(mportant|nvoice|nformation|mmediate|ssue|nternal)\b"
+    | project Rule = "R2 l-for-I subject", NetworkMessageId, SenderFromAddress, Subject, DeliveryLocation, Detail = "lowercase l replaces capital I";
+// R3 - mixed Latin + Cyrillic, or invisible characters, in the subject
+let R3 = EmailEvents
+    | where (Subject matches regex @"\p{Cyrillic}" and Subject matches regex @"[A-Za-z]") or Subject matches regex @"[\x{200B}-\x{200D}\x{FEFF}]"
+    | project Rule = "R3 mixed-script subject", NetworkMessageId, SenderFromAddress, Subject, DeliveryLocation, Detail = "Cyrillic or invisible characters";
+union R1, R2, R3
+| sort by NetworkMessageId asc, Rule asc

@@ -1,0 +1,19 @@
+Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP is
+ 165.173.183.50) smtp.mailfrom=usmails.mailer-zp.com; dkim=pass (signature was
+ verified) header.d=zohocreatorportal.com;dmarc=pass action=none
+--
+Received-SPF: Pass (protection.outlook.com: domain of usmails.mailer-zp.com
+ designates 165.173.183.50 as permitted sender)
+ receiver=protection.outlook.com; client-ip=165.173.183.50;
+--
+Date: Tue, 20 Oct 2026 05:01:52 -0700 (PDT)
+From: notifications@zohocreatorportal.com
+To: phishing@pot
+Message-ID: <2d6f.38a11ea.m1.08a87780-cc7e-11f1-a4e6-963d1902c9da.1a1593076f8@usmails.mailer-zp.com>
+Subject: lmportant Message!
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+--
+Return-Path:
+ bounces+08a87780-cc7e-11f1-a4e6-963d1902c9da_vt1@usmails.mailer-zp.com
+X-MS-Exchange-Organization-ExpirationStartTime: 20 Oct 2026 12:01:57.7050

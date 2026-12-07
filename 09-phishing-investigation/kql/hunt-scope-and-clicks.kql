@@ -1,0 +1,15 @@
+// Hunt - Scope the incident: who received it, where it was delivered, and who clicked
+// Platform : Defender XDR advanced hunting / Sentinel (Timestamp -> TimeGenerated)
+// The IOC is stored defanged and re-fanged inside the query, so no live link is kept in this file.
+let PortalDomain = replace_string("infopenguinclassicpublis[.]zohocreatorportal[.]com", "[.]", ".");
+// 1. Every recipient and delivery location (input for the mailbox purge)
+EmailUrlInfo
+| where Timestamp > ago(30d)
+| where UrlDomain == PortalDomain
+| join kind=inner (EmailEvents | where Timestamp > ago(30d)) on NetworkMessageId
+| summarize Messages = dcount(NetworkMessageId), Recipients = make_set(RecipientEmailAddress), DeliveredTo = make_set(DeliveryLocation)
+// 2. Run separately - who clicked, and whether Safe Links let them through:
+// UrlClickEvents
+// | where Timestamp > ago(30d)
+// | where Url contains PortalDomain
+// | project Timestamp, AccountUpn, ActionType, IsClickedThrough, IPAddress

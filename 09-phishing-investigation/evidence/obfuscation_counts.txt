@@ -1,0 +1,2 @@
+text/plain: Cyrillic 182 | U+FEFF 380 | U+200B-D 13 | invisible total 393
+text/html: Cyrillic 182 | U+FEFF 380 | U+200B-D 13 | invisible total 393

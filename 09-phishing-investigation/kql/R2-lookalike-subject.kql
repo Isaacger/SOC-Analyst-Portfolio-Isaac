@@ -1,0 +1,11 @@
+// R2 - Lowercase "l" posing as a capital "I" in the subject (production version)
+// Platform : Defender XDR advanced hunting / Sentinel (Timestamp -> TimeGenerated)
+// Detects  : subjects such as "lmportant", "lnvoice", "lnformation" - the trick used in sample-12813
+// MITRE    : T1566 Phishing (deceptive content)
+// False pos: genuine typos are rare at the start of these words; review the sender before acting.
+// Tested   : 00-test-harness.kql (fires on "lmportant Message!", silent on "Important:" and "Invoice")
+EmailEvents
+| where Timestamp > ago(1d)
+| where EmailDirection == "Inbound"
+| where Subject matches regex @"\bl(mportant|nvoice|nformation|mmediate|ssue|nternal)\b"
+| project Timestamp, RecipientEmailAddress, SenderFromAddress, SenderMailFromDomain, Subject, DeliveryLocation
