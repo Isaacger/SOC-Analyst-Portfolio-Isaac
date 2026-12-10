@@ -1,0 +1,23 @@
+title: New Local User Account Created
+id: 18fcb04c-c4d6-449f-b8c1-7c53078cfc9e
+status: test
+description: A local user account was created (Security event 4720).
+references:
+  - Project 04, Search 03, E04 (tested 2026-11-23)
+  - Project 05, KQL 04, screenshot 30 (tested 2026-12-01)
+author: Isaac De Arco
+date: 2026-12-10
+tags:
+  - attack.persistence
+  - attack.t1136.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4720
+  condition: selection
+falsepositives:
+  - Help desk or onboarding scripts
+  - Installers that create service accounts
+level: medium

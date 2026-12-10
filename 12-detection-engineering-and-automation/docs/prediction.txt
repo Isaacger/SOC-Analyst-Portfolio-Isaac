@@ -1,0 +1,4 @@
+Project 12 prediction - written 2026-12-10, before opening the ATT&CK Navigator.
+Author: Isaac De Arco
+
+I expect the Command and Control tactic to be completely empty in this project. My lab is focused on Windows endpoint events, SIEM detection logic, and local log or IOC automation. I have not included a Command and Control server, beaconing simulation, or network traffic dataset designed to capture C2 activity. Therefore, I do not expect to detect or test any techniques from this tactic. I am fairly confident in this prediction.

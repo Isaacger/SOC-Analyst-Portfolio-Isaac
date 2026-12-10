@@ -1,0 +1,8 @@
+
+| rex field=Subject "(?<SubjectMatch>\\bl(mportant|nvoice|nformation|mmediate|ssue|nternal)\\b)"
+| eval SubjectCondition=if(isnotnull(SubjectMatch), "true", "false")
+| rex field=Subject "(?<SubjectMatch2>[Ѐ-ӿ])"
+| eval SubjectCondition2=if(isnotnull(SubjectMatch2), "true", "false")
+| rex field=Subject "(?<SubjectMatch3>[A-Za-z])"
+| eval SubjectCondition3=if(isnotnull(SubjectMatch3), "true", "false")
+| search SubjectCondition="true" OR (SubjectCondition2="true" SubjectCondition3="true")

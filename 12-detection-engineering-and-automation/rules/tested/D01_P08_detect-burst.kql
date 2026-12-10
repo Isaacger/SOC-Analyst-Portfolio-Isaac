@@ -1,0 +1,12 @@
+// Detection A (Sentinel) - burst: 5+ failed logons for one account from one source in a 10-minute bin.
+// N = 5 and T = 10 min from hypothesis.md. As a scheduled rule: run every 5 min with a 10-min lookback (see report).
+// Note: 'first' and 'last' are reserved words in KQL, so the columns are named firstFail / lastFail (the first run failed with a syntax error).
+// Run 2026-12-03 over the existing VM data (ago(30d)), because RDP to the VM for new tests failed (report section on limitations).
+// Note: "first" and "last" are reserved words in KQL and cannot be used as column names (syntax error at line 4, 2026-12-03); renamed firstFail / lastFail.
+SecurityEvent
+| where TimeGenerated > ago(30d) and EventID == 4625
+| summarize failures = count(), substatus = make_set(SubStatus), logontype = make_set(LogonType),
+            firstFail = min(TimeGenerated), lastFail = max(TimeGenerated)
+          by TargetUserName, IpAddress, bin(TimeGenerated, 10m)
+| where failures >= 5
+| order by firstFail asc

@@ -1,0 +1,176 @@
+{
+  "name": "Isaac De Arco - lab detection coverage (Project 12)",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Green (score 2) = detection tested in an earlier project. Yellow (score 1) = designed but not tested. D6 was tested on synthetic rows only. Drafted by script; technique IDs and tactics were checked against the official ATT&CK v20.1 STIX data on 2026-12-10.",
+  "filters": {
+    "platforms": [
+      "Windows",
+      "Office Suite",
+      "Linux",
+      "macOS"
+    ]
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false,
+    "expandedSubtechniques": "annotated"
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1110.001",
+      "score": 2,
+      "color": "#8ec843",
+      "comment": "D1 Burst of failed logons. Tested: P08 TC1 (SPL E05, KQL E17), 2026-12-03.",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1110",
+      "score": 2,
+      "color": "#8ec843",
+      "comment": "D2 Failures then a success. Tested: P08 TC4 (SPL E06, KQL E18), 2026-12-03.",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1078.003",
+      "score": 2,
+      "color": "#8ec843",
+      "comment": "D2 Failures then a success on a local account (4625 then 4624). Tested: P08 TC4, 2026-12-03.",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1098",
+      "score": 2,
+      "color": "#8ec843",
+      "comment": "D3 Member added to local Administrators (4732, SID S-1-5-32-544). Tested: P05 KQL 04, screenshot 30, 2026-12-01. The P04 SPL has no result screenshot.",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1098.007",
+      "score": 2,
+      "color": "#8ec843",
+      "comment": "D3 Member added to local Administrators (4732, SID S-1-5-32-544); sub-technique 'Additional Local or Domain Groups'. Tested: P05 KQL 04, screenshot 30, 2026-12-01. The P04 SPL has no result screenshot.",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1136.001",
+      "score": 2,
+      "color": "#8ec843",
+      "comment": "D4 New local account (4720). Tested: P04 Search 03 E04 (2026-11-23) and P05 screenshot 30 (2026-12-01).",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1566.002",
+      "score": 2,
+      "color": "#8ec843",
+      "comment": "D6a Link to a low-code app-portal password page. Tested on SYNTHETIC rows only: P09 E08, 2026-12-07.",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1566",
+      "score": 2,
+      "color": "#8ec843",
+      "comment": "D6b Look-alike or mixed-script subject. Tested on SYNTHETIC rows only: P09 E08, 2026-12-07.",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1059.003",
+      "score": 1,
+      "color": "#ffe766",
+      "comment": "D5 Shell started by an unusual parent. DESIGNED, NOT TESTED. Only the LOLBin hunt ran (P04 E05).",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1059.001",
+      "score": 1,
+      "color": "#ffe766",
+      "comment": "D5 PowerShell started by an unusual parent. DESIGNED, NOT TESTED. Only the LOLBin hunt ran (P04 E05).",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1569.002",
+      "score": 1,
+      "color": "#ffe766",
+      "comment": "PsExec service install, System event 7045. DESIGNED, NOT TESTED: P10 static analysis only, the sample was never run.",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1046",
+      "score": 1,
+      "color": "#ffe766",
+      "comment": "Port-scan fan-out from one source. DESIGNED, NOT TESTED as an alert: scans were observed in P06/P07 but no detection rule was built or fired.",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": false
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ffe766",
+      "#8ec843"
+    ],
+    "minValue": 1,
+    "maxValue": 2
+  },
+  "legendItems": [
+    {
+      "label": "Tested detection (score 2)",
+      "color": "#8ec843"
+    },
+    {
+      "label": "Designed, not tested (score 1)",
+      "color": "#ffe766"
+    }
+  ],
+  "metadata": [],
+  "links": [],
+  "showTacticRowBackground": false,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false,
+  "selectVisibleTechniques": false
+}

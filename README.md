@@ -2,7 +2,7 @@
 
 ![Role](https://img.shields.io/badge/role-Junior%20SOC%20Analyst%20%2F%20Blue%20Team-1F6FEB)
 ![SIEM](https://img.shields.io/badge/SIEM-Splunk%20%C2%B7%20Microsoft%20Sentinel-65A637)
-![Projects](https://img.shields.io/badge/projects-10%20complete-2E7D32)
+![Projects](https://img.shields.io/badge/projects-12%20complete-2E7D32)
 ![Practice](https://img.shields.io/badge/LetsDefend-2%20alerts-6E40C9)
 
 Hands-on projects from my own home lab. They show the day-to-day skills of a SOC analyst: collecting endpoint telemetry, investigating Windows events, reading network traffic, analysing phishing emails, writing detections in **SPL** and **KQL**, testing and tuning them, and documenting findings so another analyst can reproduce them.
@@ -21,6 +21,8 @@ Every project includes the commands I ran, the evidence I collected, **what the 
 | 🛑 | **My monitoring tool was silently blocking every executable on the machine.** Traced it to Sysmon Event 27 in the same second and fixed it with one setting. | [01 · Telemetry](01-windows-endpoint-telemetry/) |
 | 📉 | **Cut Sysmon noise by 99% per hour** and proved process, network, file and DNS visibility survived, with config hashes matching what ran. | [03 · Sysmon](03-sysmon-endpoint-monitoring/) |
 | 🧬 | **Proved a YARA rule describes one tool, not a vendor.** Analysed PsExec, a signed admin tool attackers abuse, without running it. The rule matches it and not `sigcheck64.exe` from the same vendor. DIE's "packer" warning turned out to be an embedded service, not packing. | [10 · Static analysis](10-malware-static-analysis/) |
+| 🛡️ | **The most dangerous finding had no CVE, so no score.** A root shell on port 1524 sat at the bottom of any CVSS-sorted list. I ranked by exploitability and exposure, closed it, and proved the fix from the network (port closed) and the host (nothing listening). | [11 · Vulnerability assessment](11-vulnerability-assessment/) |
+| 🗺️ | **Predicted the one empty ATT&CK tactic, then checked it against the official data.** Command and Control was empty as I expected, but seven other tactics were empty too. Converted Sigma rules, run on stored Sentinel data, returned the known events to the second. | [12 · Detection engineering](12-detection-engineering-and-automation/) |
 | 📏 | **Measured before setting a threshold.** Baseline was 0 failed logons per 10 minutes, so I alert at 5, half of the lockout limit. 4 controlled tests behaved as predicted, and real data surfaced a genuine false positive. | [08 · Brute force](08-brute-force-detection/) |
 | 🎣 | **Every check said the email was safe; it was phishing.** SPF, DKIM and DMARC passed and 0/93 vendors flagged the link. Found 182 hidden Cyrillic letters and 393 invisible characters and wrote KQL that catches it. | [09 · Phishing](09-phishing-investigation/) |
 | 📡 | **My scans were isolated, but their DNS lookups weren't.** Found the leak in Sysmon and fixed it in the rules of engagement. | [06 · Recon](06-network-reconnaissance/) |
@@ -39,8 +41,8 @@ Every project includes the commands I ran, the evidence I collected, **what the 
 | 08 | [Brute Force Detection Engineering](08-brute-force-detection/) | Set a threshold from a measured baseline, built burst and fails-then-success detections in SPL and KQL, and tested them with 4 controlled cases | Splunk SPL · Sentinel KQL | ✅ Complete |
 | 09 | [Phishing Investigation: When Every Check Passes](09-phishing-investigation/) | Proved a Ledger lure malicious although SPF, DKIM and DMARC passed and VirusTotal showed 0/93; wrote 3 KQL detections and tested them in Sentinel | Email headers · KQL · Defender XDR | ✅ Complete |
 | 10 | [Malware Static Analysis: A Trusted Tool Attackers Abuse](10-malware-static-analysis/) | Analysed PsExec without running it: header, entropy, imports, strings, signature. Wrote a YARA rule from my own strings and proved it doesn't fire on another tool from the same vendor | PEStudio · Detect It Easy · YARA · Sysinternals | ✅ Complete |
-| 11 | Vulnerability Assessment | Scanning an isolated vulnerable target, prioritised findings | Vulnerability scanners | 🚧 Coming soon |
-| 12 | MITRE Detection Mapping and SOC Automation | ATT&CK-mapped detections, Python and PowerShell tooling | Python · PowerShell | 🚧 Coming soon |
+| 11 | [Vulnerability Assessment: The Worst Risk Had No CVE](11-vulnerability-assessment/) | Scanned an isolated target within signed rules, researched 8 CVEs on NVD and CISA KEV, ranked findings beyond CVSS, closed a root shell with no CVE and proved the fix from the network and the host | Nmap NSE · NVD · CISA KEV · VirtualBox | ✅ Complete |
+| 12 | [Detection Engineering: What My Lab Can and Can't See](12-detection-engineering-and-automation/) | Wrote 6 detections as Sigma rules, converted them to SPL and KQL, ran four of them on stored Sentinel data, mapped coverage on ATT&CK with a gap analysis, and built an IOC extractor with 22 tests | Sigma · KQL · ATT&CK Navigator · Python · pytest | ✅ Complete |
 
 ## How each project is organised
 
@@ -69,7 +71,8 @@ Guided alert investigations from LetsDefend, kept separate from the projects abo
 |---|---|
 | **SIEM** | Splunk Cloud (SPL, scheduled alerts, dashboards, Universal Forwarder) · Microsoft Sentinel (KQL, analytics rules, entity mapping, incidents) |
 | **Endpoint telemetry** | Windows Security auditing (4624, 4625, 4688, 4720, 4732, 4776 and more) · Sysmon configuration and tuning |
-| **Detection engineering** | Writing, testing and tuning detections · false-positive analysis · MITRE ATT&CK mapping |
+| **Detection engineering** | Writing, testing and tuning detections · false-positive analysis · MITRE ATT&CK mapping · Sigma rules converted to SPL and KQL · ATT&CK Navigator coverage and gap analysis · Python IOC extraction with pytest |
+| **Vulnerability assessment** | Scoped Nmap NSE scanning (no `dos`, no `external`) · matching CVEs to detected versions on NVD · CISA KEV checks with a positive control · prioritising by exploitability and exposure, not CVSS alone · fixing one finding and retesting from network and host views |
 | **Malware analysis (static)** | PE header and entropy · imports and strings · Authenticode and reputation checks · YARA rules with negative controls · analysing without executing |
 | **Email analysis** | Header forensics (Received chain, SPF, DKIM, DMARC alignment) · MIME and quoted-printable decoding · homoglyph and zero-width detection · IOC defanging |
 | **Investigation** | Timeline building · cross-source correlation · clock normalisation · evidence handling and sanitisation |
@@ -82,9 +85,9 @@ Guided alert investigations from LetsDefend, kept separate from the projects abo
 |---|---|
 | Windows endpoint | Lenovo laptop, Windows 10, Sysmon, Microsoft Defender |
 | Analyst workstation | MacBook Pro, macOS |
-| SIEM | Splunk Cloud (Projects 01–04, 08) · Microsoft Sentinel on Azure (Projects 05, 08, 09) |
+| SIEM | Splunk Cloud (Projects 01–04, 08) · Microsoft Sentinel on Azure (Projects 05, 08, 09, 12) |
 | Static-analysis workstation | Lenovo laptop, Windows 10, PEStudio, Detect It Easy, YARA, Sysinternals (Project 10) |
-| Isolated network lab | VirtualBox host-only network with Metasploitable 2 (Projects 06, 07) |
+| Isolated network lab | VirtualBox host-only network with Metasploitable 2 (Projects 06, 07, 11) |
 
 ## Ground rules
 

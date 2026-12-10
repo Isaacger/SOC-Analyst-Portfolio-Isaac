@@ -1,0 +1,7 @@
+name: Email events table and field names (Project 12)
+priority: 5
+transformations:
+  - id: set_table
+    type: set_state
+    key: query_table
+    val: EmailEvents

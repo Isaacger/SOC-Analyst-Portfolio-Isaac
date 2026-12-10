@@ -1,0 +1,1 @@
+Subject matches regex "\\bl(mportant|nvoice|nformation|mmediate|ssue|nternal)\\b" or (Subject matches regex "[Ѐ-ӿ]" and Subject matches regex "[A-Za-z]")

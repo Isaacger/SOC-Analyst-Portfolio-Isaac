@@ -1,0 +1,27 @@
+title: Member Added to Local Administrators Group
+id: c3245fe4-22ba-4e31-af72-83976b147de3
+status: test
+description: A member was added to the built-in Administrators group (well-known SID, language-independent).
+references:
+  - Project 04, Search 07 (SPL written 2026-11-23, no result screenshot)
+  - Project 05, KQL 04 (4720 then 4732, validated 2026-12-01, screenshot 30)
+  - Project 02, E04 (4732 observed 2026-11-20 and 2026-11-21)
+author: Isaac De Arco
+date: 2026-12-10
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1098
+  - attack.t1098.007
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4732
+    TargetSid: 'S-1-5-32-544'
+  condition: selection
+falsepositives:
+  - Planned administrator changes
+  - Installers or deployment tools adding service accounts
+level: high

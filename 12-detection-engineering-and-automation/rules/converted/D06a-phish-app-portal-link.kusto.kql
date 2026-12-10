@@ -1,0 +1,1 @@
+UrlDomain endswith "zohocreatorportal.com" and (Url contains "confirmPassword" or Url contains "/portal/")

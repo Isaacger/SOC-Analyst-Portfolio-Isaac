@@ -1,0 +1,29 @@
+title: Failed Then Successful Logon (4625 and 4624), Event Selection
+id: 23a6ecda-8403-42cb-8a02-d38c2deb1868
+status: test
+description: >
+  Selects the two events behind the "failures followed by a success" detection (3 or more failures, then a
+  success for the same account within 15 minutes). Sigma cannot express the sequence; the join, the count
+  and the window live in the SPL and KQL (Project 08).
+references:
+  - Project 08, Detection B, test case TC4 (tested 2026-12-03)
+author: Isaac De Arco
+date: 2026-12-10
+tags:
+  - attack.credential-access
+  - attack.t1110
+  - attack.initial-access
+  - attack.persistence
+  - attack.t1078.003
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID:
+      - 4625
+      - 4624
+  condition: selection
+falsepositives:
+  - A user who fails several times at the lock screen and then signs in (seen once in Project 08, 7 failures and then a success)
+level: medium

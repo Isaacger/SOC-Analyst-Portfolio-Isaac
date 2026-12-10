@@ -1,0 +1,23 @@
+title: Failed Logon (4625), Burst Detection Selection
+id: 296f8823-0668-4c78-9ba0-33fc4616acb8
+status: test
+description: >
+  Selection for the brute-force burst detection (5 or more failed logons for one account in 10 minutes).
+  Sigma selects the events; the count and the time window live in the SPL and KQL (Project 08).
+references:
+  - Project 08, Detection A, test case TC1 (tested 2026-12-03)
+author: Isaac De Arco
+date: 2026-12-10
+tags:
+  - attack.credential-access
+  - attack.t1110.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4625
+  condition: selection
+falsepositives:
+  - A user mistyping a password or a stale saved credential (Project 08 measured 0 in normal use, but one real run of 7 at the lock screen)
+level: medium

@@ -1,0 +1,28 @@
+title: Inbound Mail Linking to a Password Page on an App-Builder Portal
+id: 20e9380b-4c31-41f4-b29a-4c13556f2bbe
+status: experimental
+description: >
+  A URL on a low-code app-portal domain that points to a password-setup or portal page, as in the Project 09 sample
+  (a Zoho Creator portal invitation abused for a Ledger lure). The mail itself must be inbound: that join with
+  EmailEvents lives in the KQL, because Sigma has no email log source and cannot join two tables.
+references:
+  - Project 09, R1 (tested on synthetic rows, 2026-12-07, screenshot E08)
+author: Isaac De Arco
+date: 2026-12-10
+tags:
+  - attack.initial-access
+  - attack.t1566.002
+logsource:
+  product: m365
+  service: email_url
+detection:
+  selection_domain:
+    UrlDomain|endswith: 'zohocreatorportal.com'
+  selection_path:
+    Url|contains:
+      - 'confirmPassword'
+      - '/portal/'
+  condition: selection_domain and selection_path
+falsepositives:
+  - Genuine portal invitations from apps the organisation really uses (tune by adding those subdomains to an allow list)
+level: medium

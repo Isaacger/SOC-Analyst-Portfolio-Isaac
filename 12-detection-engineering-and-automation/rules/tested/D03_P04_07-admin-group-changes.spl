@@ -1,0 +1,17 @@
+```
+Search 07 - Additions to the local Administrators group (4732)
+Question  : who was added to Administrators, by whom, and in which logon session?
+Logic     : filter on the built-in Administrators SID S-1-5-32-544 (language independent),
+            then rex extracts member SID, actor SID and actor logon ID from the message text.
+Commands  : rex, table
+MITRE     : T1098 Account Manipulation
+False pos.: legitimate admin onboarding; installers adding service accounts
+Evidence  : NOT CAPTURED - no result screenshot exists, so findings from this search are unverified
+Limit     : the rex patterns match Spanish Windows message text only
+Next step : alert when member_sid was created (4720) less than 5 minutes earlier
+```
+index=main sourcetype="WinEventLog:Security" EventCode=4732 "S-1-5-32-544"
+| rex field=Message "Miembro:\s+Id\. de seguridad:\s+(?<member_sid>S-[\d-]+)"
+| rex field=Message "Sujeto:\s+Id\. de seguridad:\s+(?<actor_sid>S-[\d-]+)"
+| rex field=Message "Id\. de inicio de sesión:\s+(?<actor_logon_id>0x[0-9A-Fa-f]+)"
+| table _time, actor_sid, member_sid, actor_logon_id

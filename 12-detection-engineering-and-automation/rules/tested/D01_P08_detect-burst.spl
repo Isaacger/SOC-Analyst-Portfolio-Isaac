@@ -1,0 +1,9 @@
+// Detection A - brute-force burst, sliding window (streamstats), per target account
+// Replace N (5) and T (10m) with the values from hypothesis.md before running.
+index=main sourcetype="WinEventLog:Security" EventCode=4625 earliest=-4h
+| eval target=mvindex(Nombre_de_cuenta,-1)
+| sort 0 _time
+| streamstats time_window=10m count AS fails_10m BY target
+| where fails_10m>=5
+| stats min(_time) AS first max(_time) AS last max(fails_10m) AS peak values(Subestado) AS substatus BY target
+| convert ctime(first) ctime(last)

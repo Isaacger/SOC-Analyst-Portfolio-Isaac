@@ -1,0 +1,17 @@
+```
+Search 04 - LOLBin process creation (Sysmon Event 1)
+Question  : which built-in Windows tools that attackers abuse ran, and what started them?
+Logic     : file name extracted from Image with rex; keep a LOLBin list; summarise by binary.
+Commands  : rex, where + match + lower, stats count/earliest/latest/values BY, strftime
+MITRE     : T1059.001 PowerShell, T1059.003 Windows Command Shell, T1218.011 Rundll32 (hunting)
+False pos.: the Splunk forwarder starting cmd.exe; admins; installers; scheduled tasks (CompatTelRunner, svchost)
+Evidence  : E05 - cmd 59, powershell 15, rundll32 11, whoami 2; parents all explainable lab activity
+Limit     : the 7-day window spans the Sysmon config change of 2026-11-22 16:21 UTC
+Next step : exclude trusted forwarder parents by full path; alert on Office/browser parents of cmd or powershell
+```
+index=main sourcetype="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1
+| rex field=Image "(?<proc>[^\\\\]+)$"
+| where match(lower(proc), "^(cmd|powershell|whoami|certutil|bitsadmin|mshta|rundll32|regsvr32|wmic|net|net1)\.exe$")
+| stats count, earliest(_time) AS first_seen, latest(_time) AS last_seen, values(ParentImage) AS parents BY proc
+| eval first_seen=strftime(first_seen,"%Y-%m-%d %H:%M:%S"), last_seen=strftime(last_seen,"%Y-%m-%d %H:%M:%S")
+| sort - count

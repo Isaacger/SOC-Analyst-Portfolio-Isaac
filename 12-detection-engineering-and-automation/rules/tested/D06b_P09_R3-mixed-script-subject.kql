@@ -1,0 +1,14 @@
+// R3 - Mixed Latin + Cyrillic letters, or invisible characters, in the subject (production version)
+// Platform : Defender XDR advanced hunting / Sentinel (Timestamp -> TimeGenerated)
+// Detects  : homoglyph obfuscation in the SUBJECT. EmailEvents does not store the message body, so
+//            the body obfuscation in sample-12813 (182 Cyrillic letters, 393 invisible characters)
+//            is NOT visible to KQL - it needs content inspection (see commands/analysis-commands.sh).
+// MITRE    : T1566 Phishing (deceptive content)
+// False pos: mail genuinely written in a Cyrillic-script language that also contains Latin words.
+// Tested   : 00-test-harness.kql (fires on "Pаyment" with a Cyrillic а; the sample's subject does not
+//            trigger it, which documents the body-visibility gap)
+EmailEvents
+| where Timestamp > ago(1d)
+| where EmailDirection == "Inbound"
+| where (Subject matches regex @"\p{Cyrillic}" and Subject matches regex @"[A-Za-z]") or Subject matches regex @"[\x{200B}-\x{200D}\x{FEFF}]"
+| project Timestamp, RecipientEmailAddress, SenderFromAddress, SenderMailFromDomain, Subject, DeliveryLocation

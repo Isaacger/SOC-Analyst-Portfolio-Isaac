@@ -1,0 +1,29 @@
+title: Homoglyph Characters in an Inbound Mail Subject
+id: 145aa339-a0e9-47a0-8711-1f27171b67d3
+status: experimental
+description: >
+  A subject that uses a lowercase L in place of a capital I in common words (lmportant, lnvoice), or mixes Latin and
+  Cyrillic letters. Invisible characters (the tested KQL also checks them) are left out of this Sigma rule, because
+  the regex escape for them differs between Python, RE2 and PCRE. The body obfuscation in the Project 09 sample is not visible in
+  EmailEvents, so this rule only covers the subject.
+references:
+  - Project 09, R2 and R3 (tested on synthetic rows, 2026-12-07, screenshot E08)
+author: Isaac De Arco
+date: 2026-12-10
+tags:
+  - attack.initial-access
+  - attack.t1566
+logsource:
+  product: m365
+  service: email_events
+detection:
+  selection_l_for_i:
+    Subject|re: '\bl(mportant|nvoice|nformation|mmediate|ssue|nternal)\b'
+  selection_cyrillic:
+    Subject|re: '[Ѐ-ӿ]'
+  selection_latin:
+    Subject|re: '[A-Za-z]'
+  condition: selection_l_for_i or (selection_cyrillic and selection_latin)
+falsepositives:
+  - Mail genuinely written in a Cyrillic-script language that also contains Latin words
+level: medium

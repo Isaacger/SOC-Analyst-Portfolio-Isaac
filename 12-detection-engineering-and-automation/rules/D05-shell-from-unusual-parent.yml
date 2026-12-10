@@ -1,0 +1,42 @@
+title: Command Shell or PowerShell Started by an Office, Script or Browser Parent
+id: 3eed4855-c6de-4726-9f67-08b02ca6664a
+status: experimental
+description: >
+  cmd.exe, powershell.exe or pwsh.exe started by an Office application, a script host or a browser. Designed from the
+  parent-process hunt in Project 04 (Search 04) and the Sysmon Event 1 fields in Project 03; the unusual-parent
+  condition has not been tested against a real positive.
+references:
+  - Project 04, Search 04, E05 (hunt run 2026-11-23, parents were all explainable lab activity)
+  - Project 03, E09 (Sysmon Event 1 fields Image, ParentImage and CommandLine)
+author: Isaac De Arco
+date: 2026-12-10
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.t1059.003
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_shell:
+    Image|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_parent:
+    ParentImage|endswith:
+      - '\winword.exe'
+      - '\excel.exe'
+      - '\powerpnt.exe'
+      - '\outlook.exe'
+      - '\wscript.exe'
+      - '\cscript.exe'
+      - '\mshta.exe'
+      - '\chrome.exe'
+      - '\msedge.exe'
+      - '\firefox.exe'
+  condition: selection_shell and selection_parent
+falsepositives:
+  - Office add-ins and macros used by the business
+  - Browser-launched helper tools and download-and-open workflows
+level: medium

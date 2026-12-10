@@ -1,0 +1,13 @@
+Subject: Invoice follow-up (SYNTHETIC SAMPLE - every indicator below is made up)
+
+The portal link is hxxps://login[.]example[.]org/confirmPassword?id=7 and a plain copy
+https://login.example.org/confirmPassword?id=7 appears again further down.
+Long link wrapped by the mail client:
+https://files.example.com/portal/a=
+bc/download?token=3D42
+Contact: billing[@]example[.]net or Billing@Example.NET
+Server: 192.0.2.10 and 198.51.100.7, also 192[.]0[.]2[.]10.
+Not an address: 999.1.1.1. Version 2.3.4.5 of the viewer. File names: report.txt, run.py.
+MD5     d41d8cd98f00b204e9800998ecf8427e
+SHA-1   da39a3ee5e6b4b0d3255bfef95601890afd80709
+SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
